@@ -49,7 +49,7 @@ section[id], div[id] { scroll-margin-top: 82px; }
 .v2-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 15px; white-space: nowrap; }
 .v2-brand-m { height: 38px; width: auto; flex: none; }
 .v2-brand-text { font-weight: 700; letter-spacing: .12em; color: var(--bone); }
-.v2-dot { color: var(--bronze); }
+.v2-dot { color: var(--bronze); letter-spacing: 0; margin-left: -.12em; }
 .v2-brand small { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-size: 13px; margin-left: 4px; }
 .v2-top-link { display: none; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--soft); transition: color .2s var(--ease); }
 .v2-top-link:hover { color: var(--bronze); }

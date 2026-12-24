@@ -18,6 +18,7 @@ body.svc-page .site-brand { align-items: center; gap: 10px; color: var(--lux-ink
 body.svc-page .site-brand-m { height: 38px; width: auto; flex: none; }
 body.svc-page .site-brand-text { color: var(--lux-ink); }
 body.svc-page .site-brand span { color: var(--lux-bronze); }
+body.svc-page .site-brand-text span { letter-spacing: 0; margin-left: -.1em; }
 body.svc-page .site-brand small { font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(242, 237, 227, .6); opacity: 1; margin-left: 4px; }
 body.svc-page .site-nav-links { color: rgba(242, 237, 227, .82); }
 body.svc-page .site-nav-links a { transition: color .2s var(--ease), opacity .2s var(--ease), background .2s var(--ease), transform .2s var(--ease); }
