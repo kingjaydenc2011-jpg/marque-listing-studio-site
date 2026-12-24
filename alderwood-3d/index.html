@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F2EEE3">
+<title>Alderwood House — 3D walkthrough (demo) · MARQUE Listing Studio</title>
+<meta name="description" content="SAMPLE / DEMO: an interactive 3D model of Alderwood House, a fictional sample home. Orbit the dollhouse, walk inside in first person, take the automatic tour and open the plan. Illustrative model, not a real property.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MARQUE Listing Studio">
+<meta property="og:title" content="Alderwood House — 3D walkthrough (demo) · MARQUE Listing Studio">
+<meta property="og:description" content="Walk a fictional sample house in real time, in your browser. SAMPLE / DEMO — illustrative 3D model of a fictional sample home, not a real property.">
+<meta property="og:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/alderwood-media/3d-walkthrough-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/apple-touch-icon.png" rel="apple-touch-icon">
+<link rel="stylesheet" href="vendor/bigbangplanner/engine/styles.css">
+<link rel="stylesheet" href="alderwood3d.css?v=1">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<!-- Persistent SAMPLE / DEMO notice: never hide this -->
+<header id="demoBanner" role="note" aria-label="Sample and demo notice">
+  <span class="b-mark">MARQUE</span>
+  <span class="b-tag">SAMPLE / DEMO — 3D WALKTHROUGH · FICTIONAL SAMPLE HOUSE</span>
+  <span class="b-text">Illustrative model — not a real property or survey</span>
+  <a class="b-back" href="../alderwood.html">Film &amp; photos <span aria-hidden="true">&#8594;</span></a>
+</header>
+
+<div id="app"></div>
+
+<aside class="panel" id="panel" aria-label="3D walkthrough controls">
+  <div class="head">
+    <div>
+      <p class="eyebrow">MARQUE · 3D Study</p>
+      <h1 id="title">Alderwood House</h1>
+      <p class="sub" id="subtitle"></p>
+    </div>
+    <div class="headBtns">
+      <button class="btn" id="help" aria-label="Help" title="How to use this 3D demo">?</button>
+      <button class="btn" id="collapse">Hide</button>
+    </div>
+  </div>
+
+  <button class="tour" id="tour" aria-pressed="false"><span class="tour-icon" aria-hidden="true">&#9654;</span> Take the auto tour</button>
+
+  <h2>View</h2>
+  <div class="row">
+    <button class="btn" id="vFull" aria-pressed="true">Dollhouse</button>
+    <button class="btn" id="vTop" aria-pressed="false">Top</button>
+    <button class="btn" id="vWalk" aria-pressed="false">Walk inside</button>
+    <button class="btn" id="vPlan" aria-pressed="false">Plan</button>
+    <button class="btn" id="vMeasure" aria-pressed="false">Measure</button>
+  </div>
+  <p class="help">Drag to orbit · scroll or pinch to zoom · click a room or a door. Double-click a room (long-press on touch) to open it on its own.</p>
+  <p class="help" id="measureHelp" hidden>Click two points on a floor to measure the distance between them.</p>
+
+  <h2>Wall height <span id="cutValue"></span></h2>
+  <input type="range" id="cut" min="0.2" max="3" step="0.05" value="3" autocomplete="off" aria-label="Wall height">
+
+  <h2>Show</h2>
+  <label class="chk"><input type="checkbox" id="optFurniture" checked autocomplete="off"><span>Furniture</span></label>
+  <label class="chk"><input type="checkbox" id="optNames" checked autocomplete="off"><span>Room names</span></label>
+
+  <div class="info" id="info" hidden><b id="infoTitle"></b><p id="infoText"></p></div>
+  <p class="credits" id="credits"></p>
+  <p class="site-links"><a href="../alderwood.html">Film &amp; concept photos</a><a href="../index.html">MARQUE site</a></p>
+</aside>
+
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <div class="dlgHead"><h2 id="helpTitle">Using the 3D walkthrough</h2><button class="btn" id="helpClose">Close</button></div>
+  <div class="dlgBody">
+    <div>
+      <h3>Dollhouse &amp; Top view</h3>
+      <ul>
+        <li><b>Drag</b> to orbit and <b>scroll or pinch</b> to zoom.</li>
+        <li><b>Click a room</b> to open its card; <b>double-click</b> (long-press on touch) to open that room on its own.</li>
+        <li><b>Click a door</b> to swing it open. Use the <b>wall height</b> slider to cut the house down like a floor plan.</li>
+        <li><b>Top</b> gives the overhead view; <b>Plan</b> opens the measured 2D drawing and can print it.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Walk inside (needs a keyboard)</h3>
+      <ul>
+        <li>Press <b>Walk inside</b>. Use <b>W A S D</b> or the arrow keys to move and turn; hold <b>Shift</b> with the arrows to sidestep and look up or down.</li>
+        <li>Move the <b>mouse</b> to look; <b>click</b> to open doors or use fittings; <b>Esc</b> leaves the walk.</li>
+        <li>If mouse capture is blocked (for example inside a preview frame), drag to look and use the keys to move.</li>
+        <li>On a phone or tablet, use the dollhouse, room cards and the <b>auto tour</b>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>About this demo</h3>
+      <ul>
+        <li><b>SAMPLE / DEMO.</b> Alderwood House is a <b>fictional sample house</b> made to test the look and feel of a 3D study. It is <b>not</b> a real listing, survey or reconstruction of any property.</li>
+        <li>Layout, areas, dimensions, finishes and furniture are invented. The 2D plan is measured from the invented model, not from a real survey.</li>
+        <li>The eight concept photos in the film are <b>AI images made with Meta AI</b>; they are not photographs. Meta AI did not see this 3D model, so the rooms do not match it room for room.</li>
+        <li>Viewer engine: Big Bang Planner (MIT). 3D: three.js (MIT). The house data and MARQUE styling are original work.</li>
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<div id="roomChip" hidden><b id="roomChipName"></b><span class="muted">Room focus</span><button class="btn" id="roomChipExit">Exit</button></div>
+<div id="hand" hidden>&#9995;</div>
+<div id="walkHelp" hidden></div>
+
+<div id="plan" hidden>
+  <div class="planBar">
+    <b>Plan</b>
+    <span class="muted">Measured drawing of the illustrative model · not a survey of any real property</span>
+    <button class="btn" id="planFit">Fit</button>
+    <button class="btn" id="planPrint">Print</button>
+    <button class="btn" id="planClose">Close</button>
+  </div>
+  <svg id="planSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+</div>
+
+<noscript>
+  <p style="position:fixed;inset:auto 16px 16px 16px;z-index:2000;background:#0F2A21;color:#F7F2E6;padding:14px 16px;font-family:system-ui,sans-serif;border-radius:8px">
+    SAMPLE / DEMO — this 3D walkthrough needs JavaScript and WebGL to run. Alderwood House is a fictional sample house. The film and the eight concept photos are <a href="../alderwood.html" style="color:#E6C685">on the Alderwood House page</a>.
+  </p>
+</noscript>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

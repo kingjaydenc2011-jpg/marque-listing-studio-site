@@ -1,0 +1,189 @@
+/* MARQUE · Alderwood 3D walkthrough (demo) — presentation overrides.
+   Loaded after the vendored Big Bang Planner stylesheet; only the look-and-feel changes.
+   Palette and fonts match the MARQUE site (cream, ink, bronze, Jost + DM Serif Display). */
+
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/dm-serif-display-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'DM Serif Display'; src: url('../fonts/dm-serif-display-400i.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-300.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-500.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-600.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Jost'; src: url('../fonts/jost-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --bg: #EDE7DB; --panel: rgba(255, 253, 249, 0.94); --text: #23271F; --muted: #6B6E62;
+  --line: rgba(35, 39, 31, 0.14); --btn: #F5EEE2; --btnOn: #23271F; --accent: #8A6A2E; --solid: #FFFDF9;
+  --bone: #FFFDF9; --bronze: #C6A15B; --bronze-text: #8A6A2E; --deep: #0F2A21; --cream: #F2EEE3;
+}
+
+html, body { background: var(--bg); color: var(--text); font-family: 'Jost', system-ui, sans-serif; }
+
+/* ---------- Persistent SAMPLE / DEMO band ---------- */
+#demoBanner {
+  position: fixed; z-index: 1200; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  padding: 9px 88px 9px 16px; background: var(--deep); color: #F7F2E6;
+  border-bottom: 2px solid var(--bronze);
+  font: 600 11px/1.3 'Jost', sans-serif; letter-spacing: 0.16em; text-transform: uppercase;
+  text-align: center; pointer-events: none;
+}
+#demoBanner .b-mark { font-weight: 700; letter-spacing: 0.3em; font-size: 11px; color: var(--bronze); white-space: nowrap; }
+#demoBanner .b-tag { font-weight: 700; letter-spacing: 0.16em; white-space: nowrap; }
+#demoBanner .b-text { font-weight: 400; letter-spacing: 0.04em; color: rgba(247, 242, 230, 0.82); white-space: nowrap; text-transform: none; font-size: 12px; }
+#demoBanner .b-back { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: auto; color: #F7F2E6; font-weight: 600; font-size: 11px; letter-spacing: 0.08em; text-decoration: none; padding: 5px 10px; border: 1px solid rgba(247, 242, 230, 0.35); border-radius: 999px; white-space: nowrap; transition: background 0.18s, border-color 0.18s; }
+#demoBanner .b-back:hover, #demoBanner .b-back:focus-visible { background: rgba(247, 242, 230, 0.14); border-color: var(--bronze); color: #FFFDF9; }
+
+/* ---------- Studio panel ---------- */
+.panel {
+  top: 72px; left: 20px; width: 320px; max-height: calc(100% - 92px);
+  padding: 18px 18px 16px; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 18px; box-shadow: 0 22px 60px rgba(35, 39, 31, 0.16);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font-family: 'Jost', sans-serif; color: var(--text);
+}
+.panel .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.headBtns { display: flex; gap: 5px; flex: none; }
+.eyebrow { margin: 0 0 4px; font: 600 10px/1.2 'Jost', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bronze-text); }
+.panel h1 { margin: 0 0 4px; font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.04; letter-spacing: -0.01em; color: var(--text); }
+.panel .sub { margin: 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+.panel h2 {
+  display: flex; align-items: center; gap: 8px; margin: 18px 0 8px;
+  font: 600 10px/1.3 'Jost', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted);
+}
+.panel h2::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+#cutValue { color: var(--bronze-text); font-weight: 600; letter-spacing: 0.08em; font-size: 12px; white-space: nowrap; }
+.panel.collapsed > :not(.head) { display: none; }
+
+.btn {
+  background: var(--btn); border: 1px solid var(--line); color: var(--text); border-radius: 999px;
+  padding: 7px 12px; font: 600 11px/1 'Jost', sans-serif; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { border-color: rgba(35, 39, 31, 0.45); background: #FFFDF9; }
+.btn[aria-pressed="true"] { background: var(--btnOn); color: var(--bone); border-color: var(--btnOn); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:disabled:hover { border-color: var(--line); background: var(--btn); }
+.btn:focus-visible, .tour:focus-visible, input:focus-visible, .chk input:focus-visible, a:focus-visible { outline: 2px solid var(--bronze-text); outline-offset: 2px; }
+
+.tour {
+  width: 100%; margin: 16px 0 2px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 14px; border: 1px solid transparent; border-radius: 999px; background: var(--bronze); color: #2A2114;
+  font: 700 12px/1 'Jost', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 14px 30px -16px rgba(160, 120, 50, 0.65);
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+}
+.tour:hover { background: #D8B778; transform: translateY(-1px); }
+.tour .tour-icon { font-size: 8px; line-height: 1; }
+.tour.running { background: var(--deep); color: #F7F2E6; border-color: var(--deep); box-shadow: none; }
+.tour.running:hover { background: #17392D; }
+
+.row { display: flex; flex-wrap: wrap; gap: 6px; }
+.row .btn { flex: 1 1 auto; padding: 8px 10px; text-align: center; }
+.help { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.help[hidden] { display: none; }
+#cut { width: 100%; accent-color: var(--bronze-text); height: 22px; margin: 0; }
+.chk { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer; }
+.chk input { accent-color: var(--deep); width: 14px; height: 14px; margin: 0; }
+
+.info { margin-top: 14px; padding: 11px 12px; background: rgba(35, 39, 31, 0.05); border-left: 2px solid var(--bronze); border-radius: 0 10px 10px 0; }
+.info[hidden] { display: none; }
+.info b { display: block; font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; }
+.info p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.5; color: #4A4E44; }
+.credits { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+.site-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0; font-size: 12px; font-weight: 600; }
+.site-links a { color: var(--bronze-text); text-decoration: underline; text-underline-offset: 3px; }
+.site-links a:hover { color: var(--text); }
+
+/* ---------- Scene labels and chips ---------- */
+.lbl {
+  padding: 3px 9px; border-radius: 999px; background: rgba(255, 253, 249, 0.94); color: var(--text);
+  border: 1px solid rgba(35, 39, 31, 0.12); font-family: 'Jost', sans-serif; font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.02em; box-shadow: 0 2px 8px rgba(35, 39, 31, 0.08);
+}
+.lbl.piece { font-size: 11px; font-weight: 600; background: var(--bronze); color: #1E1F18; border-color: transparent; }
+
+#roomChip {
+  top: 64px; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 24px);
+  padding: 7px 8px 7px 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; box-shadow: 0 12px 30px rgba(35, 39, 31, 0.14);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  font-family: 'Jost', sans-serif; z-index: 5;
+}
+#roomChip b { font-family: 'DM Serif Display', Georgia, serif; font-size: 17px; font-weight: 400; white-space: nowrap; }
+#roomChip .muted { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; }
+#roomChip .btn { padding: 6px 11px; }
+
+#walkHelp {
+  background: rgba(15, 42, 33, 0.92); color: #F7F2E6; border: none; border-radius: 999px;
+  padding: 8px 14px; font: 500 12.5px/1.4 'Jost', sans-serif; letter-spacing: 0.01em;
+}
+body.walking .panel, body.walking .lbl { display: none; }
+
+/* ---------- 2D plan ---------- */
+#plan { top: 40px; background: var(--cream); }
+.planBar { display: flex; align-items: center; gap: 12px; padding: 12px 16px 10px; background: var(--panel); color: var(--text); border-bottom: 1px solid var(--line); font-family: 'Jost', sans-serif; font-size: 13px; }
+.planBar b { font-family: 'DM Serif Display', Georgia, serif; font-size: 20px; font-weight: 400; }
+.planBar .muted { flex: 1; color: var(--muted); font-size: 12px; }
+#planSvg { background: var(--cream); }
+
+/* ---------- Help dialog ---------- */
+#helpDialog {
+  width: min(780px, calc(100% - 32px)); max-height: calc(100% - 64px); padding: 0;
+  background: var(--solid); color: var(--text); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 30px 80px rgba(35, 39, 31, 0.3); font-family: 'Jost', sans-serif;
+}
+#helpDialog::backdrop { background: rgba(24, 28, 22, 0.48); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dlgHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--solid); position: sticky; top: 0; }
+.dlgHead h2 { margin: 0; font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 26px; }
+.dlgBody { padding: 8px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 28px; }
+.dlgBody h3 { margin: 16px 0 7px; font: 600 10.5px/1.3 'Jost', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bronze-text); }
+.dlgBody ul { margin: 0; padding-left: 16px; color: #4A4E44; font-size: 13px; line-height: 1.55; }
+.dlgBody li { margin: 5px 0; }
+.dlgBody b { color: var(--text); font-weight: 600; }
+
+/* ---------- No-WebGL fallback ---------- */
+#webglFallback {
+  position: fixed; inset: 0; z-index: 1300; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 32px; text-align: center; background: var(--bg); color: var(--text); font-family: 'Jost', sans-serif;
+}
+#webglFallback b { font-family: 'DM Serif Display', Georgia, serif; font-size: 28px; font-weight: 400; }
+#webglFallback span { max-width: 440px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+/* ---------- Small screens: bottom sheet + compact band ---------- */
+@media (max-width: 900px) {
+  #demoBanner { padding: 8px 12px; flex-wrap: wrap; gap: 2px 10px; font-size: 10px; }
+  #demoBanner .b-text { display: none; }
+  #demoBanner .b-back { position: static; transform: none; padding: 3px 9px; font-size: 10px; }
+  .panel { top: 64px; width: 300px; }
+  #roomChip { top: 56px; }
+  #plan { top: 34px; }
+}
+@media (max-width: 760px) {
+  #demoBanner { gap: 4px 8px; padding: 7px 8px; }
+  #demoBanner .b-mark { display: none; }
+  #demoBanner .b-tag { font-size: 9px; letter-spacing: 0.08em; white-space: normal; }
+  #demoBanner .b-back { font-size: 9.5px; }
+
+  .panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 52vh; padding: 14px 14px 12px; border-radius: 18px; }
+  .panel h1 { font-size: 22px; }
+  .tour { margin-top: 12px; padding: 12px; }
+  .row .btn { padding: 8px 8px; }
+
+  #roomChip { top: 72px; padding: 6px 6px 6px 12px; gap: 8px; max-width: calc(100% - 20px); }
+  #roomChip b { font-size: 15px; }
+  #roomChip .muted { display: none; }
+
+  .planBar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .planBar .muted { display: none; }
+
+  #walkHelp { bottom: 12px; width: calc(100% - 24px); max-width: none; border-radius: 10px; font-size: 11.5px; }
+
+  .dlgHead { padding: 12px 14px; }
+  .dlgHead h2 { font-size: 21px; }
+  .dlgBody { padding: 6px 14px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .tour, #demoBanner .b-back { transition: none; }
+}

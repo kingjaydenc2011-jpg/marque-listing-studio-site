@@ -120,3 +120,8 @@ body.svc-page .wt-hero .wt-cue + .svc-hero-meta { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .wt-img, .wt-pan, .wt-room rect, .wt-arrow, .wt-chip, .wt-tool, .wt-start, .wt-end { transition: none !important; animation: none !important; }
 }
+
+/* link to the real 3D walkthrough */
+.wt-side-3d { margin-top: 10px; }
+.wt-side-3d a { color: var(--lux-bronze-text); font-weight: 700; text-underline-offset: 3px; }
+.wt-side-3d a:hover { color: var(--lux-ink); }

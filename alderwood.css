@@ -1,0 +1,82 @@
+/* MARQUE — Alderwood House 3D walkthrough page (sample / demo). Loaded after site.css and lux.css. */
+
+.aw-hero .svc-hero-actions { margin: 24px 0 26px; }
+.aw-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.aw-hero .aw-hero-note { margin: 0 0 24px; max-width: 660px; font-size: 14px; line-height: 1.6; color: var(--lux-muted); }
+
+/* SAMPLE / DEMO tag on images */
+.aw-tag { position: absolute; left: 10px; top: 10px; z-index: 2; font-family: var(--sans); font-size: 12px; font-weight: 800; letter-spacing: .08em; line-height: 1.25; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: rgba(255, 253, 249, .94); color: var(--lux-ink); border: 1px solid var(--lux-line-bronze); box-shadow: 0 6px 16px -10px rgba(50, 35, 10, .4); pointer-events: none; }
+
+/* ---------- 3D walkthrough entry card ---------- */
+.aw-3d { background: var(--lux-paper); border: 1px solid var(--lux-line); border-radius: 26px; box-shadow: var(--lux-lift); overflow: hidden; }
+.aw-3d-art { position: relative; margin: 0; background: #EFE9DD; border-bottom: 1px solid var(--lux-line); }
+.aw-3d-art img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.aw-3d-body { padding: clamp(22px, 3vw, 38px); display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.aw-easy { display: grid; grid-template-columns: 1fr; gap: 18px 28px; width: 100%; }
+.aw-3d-kicker { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--lux-bronze-text); }
+.aw-3d-body h3 { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.04; letter-spacing: -.02em; color: var(--lux-ink); }
+.aw-easy { list-style: none; margin: 0; padding: 0; }
+.aw-feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.aw-feats li { padding-left: 16px; border-left: 2px solid var(--lux-bronze); }
+.aw-feats b { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.15; color: var(--lux-ink); margin-bottom: 2px; }
+.aw-feats span { display: block; font-size: 14.5px; line-height: 1.55; color: var(--lux-muted); }
+.aw-3d-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 4px; }
+.aw-3d-cta .aw-3d-small { font-size: 13px; line-height: 1.5; color: var(--lux-muted); max-width: 360px; }
+.aw-small { margin-top: 18px; max-width: 760px; font-size: 13.5px; line-height: 1.6; color: var(--lux-muted); }
+
+/* ---------- Film ---------- */
+.aw-theater { margin: 0; background: var(--lux-paper); border: 1px solid var(--lux-line); border-radius: 26px; padding: 12px 12px 16px; box-shadow: var(--lux-lift); }
+.aw-theater video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #1D1F1B; display: block; }
+.aw-theater figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding: 14px 6px 0; font-size: 13.5px; color: var(--lux-soft); }
+.aw-theater figcaption b { color: var(--lux-ink); font-weight: 700; letter-spacing: .02em; }
+.aw-theater figcaption a { color: var(--lux-bronze-text); font-weight: 700; text-underline-offset: 3px; }
+.aw-theater figcaption a:hover { color: var(--lux-ink); }
+
+.aw-under { display: grid; gap: 18px; margin-top: 22px; }
+.aw-order-label { font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--lux-bronze-text); margin-bottom: 8px; }
+.aw-order { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--lux-line); }
+.aw-order li { display: flex; align-items: baseline; gap: 14px; padding: 9px 2px; border-bottom: 1px solid var(--lux-line); font-size: 14.5px; color: var(--lux-soft); }
+.aw-order li span.aw-t { flex: none; width: 86px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; color: var(--lux-bronze-text); }
+.aw-order li b { color: var(--lux-ink); font-weight: 600; }
+.aw-order li.is-walk { color: var(--lux-ink); }
+.aw-order li.is-walk b { font-family: var(--display); font-weight: 500; font-size: 17px; }
+
+/* ---------- Concept photos ---------- */
+.aw-grid { display: grid; gap: 16px; }
+.aw-photo { margin: 0; display: flex; flex-direction: column; background: var(--lux-paper); border: 1px solid var(--lux-line); border-radius: 22px; padding: 9px; box-shadow: var(--lux-shadow); }
+.aw-photo-img { position: relative; border-radius: 14px; overflow: hidden; background: var(--lux-cream); }
+.aw-photo-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .4s var(--ease); }
+.aw-photo:hover .aw-photo-img img { transform: scale(1.02); }
+.aw-photo figcaption { padding: 14px 8px 8px; display: grid; gap: 3px; }
+.aw-photo figcaption b { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.12; color: var(--lux-ink); }
+.aw-photo figcaption span { font-size: 14px; line-height: 1.5; color: var(--lux-muted); }
+.aw-note { margin-top: 22px; background: #F6EEDF; border: 1px solid var(--lux-line-bronze); border-radius: 22px; padding: clamp(18px, 2.4vw, 26px); font-size: 14.5px; line-height: 1.62; color: var(--lux-soft); }
+.aw-note h3 { font-family: var(--display); font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.1; color: var(--lux-ink); margin-bottom: 10px; }
+.aw-note b { color: var(--lux-ink); }
+.aw-note p + p { margin-top: 8px; }
+
+/* ---------- next step ---------- */
+.aw-next { background: linear-gradient(180deg, #FFFDF9 0%, #F9F1E1 100%); border: 1px solid var(--lux-line-bronze); border-radius: 26px; padding: clamp(24px, 3.4vw, 44px); box-shadow: var(--lux-shadow); text-align: center; }
+.aw-next h2 { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -.02em; color: var(--lux-ink); }
+.aw-next p { max-width: 640px; margin: 12px auto 0; font-size: 15px; line-height: 1.6; color: var(--lux-soft); }
+.aw-next .aw-hero-actions { justify-content: center; margin-top: 22px; }
+.aw-foot { margin-top: 30px; max-width: 780px; font-size: 13px; line-height: 1.6; color: var(--lux-muted); }
+
+@media (min-width: 720px) {
+  .aw-grid { grid-template-columns: 1fr 1fr; }
+  .aw-under { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 26px; }
+  .aw-easy { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .aw-order { grid-template-columns: 1fr 1fr; column-gap: 26px; }
+}
+@media (max-width: 520px) {
+  .aw-hero-actions .site-btn { width: 100%; }
+  .aw-tag { font-size: 11px; padding: 5px 9px; }
+  .aw-order li span.aw-t { width: 72px; font-size: 12px; }
+  .aw-3d, .aw-theater, .aw-next { border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw-photo-img img { transition: none; }
+}
+.aw-next .site-eyebrow { justify-content: center; }
