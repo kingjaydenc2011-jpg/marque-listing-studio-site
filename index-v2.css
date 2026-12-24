@@ -7,7 +7,7 @@
 
 :root {
   --bone: #F3EFE5; --paper: #FCF9F3; --ink: #14201A; --muted: #545B53;
-  --green: #123C2F; --green-dark: #0B2B21; --lime: #D8F06B; --coral: #B5684A;
+  --green: #123C2F; --green-dark: #0B2B21; --lime: #C6A15B; --coral: #B5684A;
   --line: rgba(20, 32, 26, .14); --sans: 'V2 Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
   --serif: 'V2 Serif', Georgia, 'Times New Roman', serif; --radius: 18px;
 }
@@ -22,6 +22,11 @@ h2 { font-size: clamp(32px, 8vw, 54px); }
 h3 { font-size: 24px; }
 p { margin: 0; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 999px; background: var(--ink); color: #FFFDF8; font-size: 14px; font-weight: 600; text-decoration: none; transition: top .15s ease; }
+.skip-link:focus { top: 10px; }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible, .check input:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.field [aria-invalid="true"] { border-color: #FFC9B8; box-shadow: 0 0 0 3px rgba(255, 201, 184, .35); }
+.form-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 .narrow { max-width: 760px; }
 .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--coral); margin-bottom: 14px; }
@@ -41,7 +46,7 @@ p { margin: 0; }
 .btn-primary { background: var(--green); color: #FFFDF8; }
 .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); }
 .btn-lime { background: var(--lime); color: var(--green-dark); }
-.btn-lime:hover { background: #E4F78C; transform: translateY(-1px); }
+.btn-lime:hover { background: #D8B778; transform: translateY(-1px); }
 .btn-quiet { min-height: 52px; padding: 12px 6px; font-weight: 600; color: var(--ink); background: none; border-bottom: 1px solid var(--ink); border-radius: 0; }
 .btn-quiet:hover { color: var(--coral); border-color: var(--coral); }
 .btn[disabled] { opacity: .6; cursor: wait; }
