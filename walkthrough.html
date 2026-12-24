@@ -5,27 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FBF8F2">
   <title>Sample walkthrough (demo) — MARQUE Listing Studio</title>
-  <meta name="description" content="Sample walkthrough (demo) of the fictional 142 Maple Hollow Road listing: five sample rooms with arrows, pan and zoom. Stock sample photos. Not a real listing.">
+  <meta name="description" content="Sample walkthrough (demo) of the fictional 142 Maple Hollow Road listing: five sample rooms with arrows, pan and zoom, and a simple floor plan. Stock sample photos. Not a real listing.">
   <link rel="canonical" href="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/walkthrough.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MARQUE Listing Studio">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/walkthrough.html">
   <meta property="og:title" content="Sample walkthrough (demo) — MARQUE Listing Studio">
-  <meta property="og:description" content="A click-through look at five sample rooms of the fictional 142 Maple Hollow Road listing. Stock sample photos, marked SAMPLE / DEMO. Not a real listing.">
-  <meta property="og:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/facebook-cover-1640x924.png">
-  <meta property="og:image:width" content="1640">
-  <meta property="og:image:height" content="924">
-  <meta property="og:image:alt" content="MARQUE Listing Studio — listing launch set for one property">
+  <meta property="og:description" content="Walk through five sample rooms of the fictional 142 Maple Hollow Road listing. Arrows, drag to look around, zoom, and a simple floor plan. Stock sample photos, marked SAMPLE / DEMO. Not a real listing.">
+  <meta property="og:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/share-card-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MARQUE Listing Studio — your listing photos, turned into a full launch set. Daylight sample home.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sample walkthrough (demo) — MARQUE Listing Studio">
-  <meta name="twitter:description" content="A click-through look at five sample rooms of the fictional 142 Maple Hollow Road listing. Stock sample photos, marked SAMPLE / DEMO. Not a real listing.">
-  <meta name="twitter:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/facebook-cover-1640x924.png">
+  <meta name="twitter:description" content="Walk through five sample rooms of the fictional 142 Maple Hollow Road listing. Stock sample photos, marked SAMPLE / DEMO. Not a real listing.">
+  <meta name="twitter:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/share-card-1200x630.jpg">
+  <meta name="twitter:image:alt" content="MARQUE Listing Studio — your listing photos, turned into a full launch set. Daylight sample home.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="site.css">
-  <link rel="stylesheet" href="lux.css?v=2">
-  <link rel="stylesheet" href="walkthrough.css">
+  <link rel="stylesheet" href="lux.css?v=3">
+  <link rel="stylesheet" href="walkthrough.css?v=3">
 </head>
 <body class="svc-page wt-page" data-page="walkthrough">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,6 +48,7 @@
       <div class="site-eyebrow">Sample walkthrough (demo) · 142 Maple Hollow Road, Calhoun, Georgia</div>
       <h1>A slow look round the <em>sample home.</em></h1>
       <p class="svc-hero-lead">Five rooms from the fictional demo listing. Walk from room to room with the arrows, drag the photo to look around, and zoom in for a closer look. On a phone, touch and drag. With JavaScript off, the same five rooms appear below as a plain photo gallery.</p>
+      <p class="wt-cue"><a class="wt-start" href="#tour">Start the tour <span aria-hidden="true">&#8595;</span></a><span class="wt-cue-note">Five rooms · about a minute · mouse, keyboard or touch</span></p>
       <div class="svc-hero-meta"><span>Five rooms</span><span>$289,900 · 3 bedrooms · 2 bathrooms · 1,720 sq ft</span><span>SAMPLE / DEMO — NOT A REAL LISTING</span><span>Stock sample photos of different homes</span></div>
     </section>
 
@@ -55,7 +59,10 @@
           <div class="wt-main">
             <div class="wt-stage">
               <div class="wt-photo" tabindex="0" role="group" aria-label="Room photo. Drag to look around, or use the arrow keys to move between rooms and look up and down.">
-                <img class="wt-img" src="samples/walk/garden.jpg" width="1400" height="1174" alt="Sample front garden and entry of the fictional demo listing. Stock sample photo." draggable="false" decoding="async">
+                <div class="wt-pan">
+                  <img class="wt-img is-current" src="samples/walk/garden.jpg" width="1200" height="1006" alt="Sample front garden and entry of the fictional demo listing. Stock sample photo." draggable="false" decoding="async">
+                  <img class="wt-img" alt="" aria-hidden="true" draggable="false" decoding="async">
+                </div>
               </div>
               <span class="wt-badge">SAMPLE / DEMO — NOT A REAL LISTING</span>
               <button type="button" class="wt-arrow wt-prev" aria-label="Previous room" disabled><span aria-hidden="true">&#8249;</span></button>
@@ -81,6 +88,10 @@
               <button type="button" class="wt-chip" data-wt-go="4" aria-pressed="false">Primary bath</button>
             </div>
             <p class="wt-help">Drag the photo to look around. Use the arrows on the photo, the left and right arrow keys, or the room buttons to move. Zoom with the + and − buttons or the plus and minus keys. Up and down arrows tilt the view when you are zoomed in.</p>
+            <div class="wt-end" data-wt-end hidden>
+              <p><b>That is the tour.</b> Five sample rooms, all stock sample photos of the fictional demo listing.</p>
+              <p class="wt-end-links"><a class="site-btn outline small" href="index.html">Back to home</a><a class="site-btn green small" href="services.html#sample">Request a free sample</a></p>
+            </div>
             <p class="wt-sr" aria-live="polite" data-wt-live>Front garden and entry, room 1 of 5.</p>
           </div>
 
@@ -106,23 +117,23 @@
 
         <div class="wt-gallery" aria-label="Sample rooms, plain photo gallery">
           <figure class="wt-card">
-            <div class="wt-card-img"><img src="samples/walk/garden.jpg" width="1400" height="1174" alt="Sample front garden and entry of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
+            <div class="wt-card-img"><img src="samples/walk/garden.jpg" width="1200" height="1006" alt="Sample front garden and entry of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
             <figcaption><b>Front garden &amp; entry</b><span>Daylight view of the front lawn and the gated entry. Stock sample photo, fictional demo listing.</span></figcaption>
           </figure>
           <figure class="wt-card">
-            <div class="wt-card-img"><img src="samples/walk/living.jpg" width="1400" height="1050" alt="Sample living room of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
+            <div class="wt-card-img"><img src="samples/walk/living.jpg" width="1200" height="900" alt="Sample living room of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
             <figcaption><b>Living room</b><span>Bright sitting room with a gallery wall and tall windows. Stock sample photo, fictional demo listing.</span></figcaption>
           </figure>
           <figure class="wt-card">
-            <div class="wt-card-img"><img src="samples/walk/kitchen.jpg" width="1400" height="952" alt="Sample kitchen of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
+            <div class="wt-card-img"><img src="samples/walk/kitchen.jpg" width="1200" height="816" alt="Sample kitchen of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
             <figcaption><b>Kitchen</b><span>Kitchen with a long island and glass doors to the patio. Stock sample photo, fictional demo listing.</span></figcaption>
           </figure>
           <figure class="wt-card">
-            <div class="wt-card-img"><img src="samples/walk/dining.jpg" width="1400" height="933" alt="Sample dining room and staircase of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
+            <div class="wt-card-img"><img src="samples/walk/dining.jpg" width="1200" height="800" alt="Sample dining room and staircase of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
             <figcaption><b>Dining room &amp; stairs</b><span>Dining table beside the open staircase. Stock sample photo, fictional demo listing.</span></figcaption>
           </figure>
           <figure class="wt-card">
-            <div class="wt-card-img"><img src="samples/walk/bath.jpg" width="1200" height="1800" alt="Sample primary bath of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
+            <div class="wt-card-img"><img src="samples/walk/bath.jpg" width="1000" height="1500" alt="Sample primary bath of the fictional demo listing. Stock sample photo." loading="lazy" decoding="async"><span class="wt-card-tag">SAMPLE / DEMO</span></div>
             <figcaption><b>Primary bath</b><span>Bath with a freestanding tub and a glass shower. Stock sample photo, fictional demo listing.</span></figcaption>
           </figure>
         </div>
@@ -134,7 +145,7 @@
   <footer class="site-footer">
     <div class="site-footer-in">
       <div><a class="site-brand light" href="index.html" aria-label="MARQUE Listing Studio home"><img class="site-brand-m" src="assets/marque-m.png" width="320" height="189" alt=""><span class="site-brand-text">MARQUE<span>.</span></span></a><p>Property marketing, made with care. Flyers, social graphics and listing films built from your listing brief.</p></div>
-      <div class="site-footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="services.html#samples">Samples</a><a href="services.html#packages">Packages</a><a href="services.html#contact">Contact</a></div>
+      <div class="site-footer-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="services.html#samples">See all sample files</a><a href="services.html#packages">Packages</a><a href="services.html#contact">Contact</a></div>
       <small>© 2026 MARQUE Listing Studio. Demo pages and sample listings are marked as samples. 142 Maple Hollow Road is a fictional listing. Nothing on this site is a real property listing unless stated by the listing agent. MARQUE Listing Studio does not provide legal, tax or valuation advice.</small>
     </div>
   </footer>

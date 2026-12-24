@@ -6,23 +6,30 @@
     var range = root.querySelector('.ba-range');
     var btns = root.querySelectorAll('[data-ba-set]');
     if (!stage || !range) return;
+    var glideTimer = null;
 
-    function paint(v) {
+    function paint(v, glide) {
       v = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
       stage.style.setProperty('--pos', v + '%');
       if (String(range.value) !== String(v)) range.value = v;
       Array.prototype.forEach.call(btns, function (b) {
         b.setAttribute('aria-pressed', Number(b.getAttribute('data-ba-set')) === v ? 'true' : 'false');
       });
+      if (glide) {
+        root.classList.add('is-gliding');
+        window.clearTimeout(glideTimer);
+        glideTimer = window.setTimeout(function () { root.classList.remove('is-gliding'); }, 300);
+      }
     }
 
     root.classList.add('is-live');
-    paint(range.value || 55);
-    range.addEventListener('input', function () { paint(range.value); });
-    range.addEventListener('change', function () { paint(range.value); });
+    paint(range.value || 55, false);
+    /* dragging the handle or using the arrow keys should track the finger at once, so no glide there */
+    range.addEventListener('input', function () { root.classList.remove('is-gliding'); paint(range.value, false); });
+    range.addEventListener('change', function () { paint(range.value, false); });
     Array.prototype.forEach.call(btns, function (b) {
       b.addEventListener('click', function () {
-        paint(b.getAttribute('data-ba-set'));
+        paint(b.getAttribute('data-ba-set'), true);
         try { range.focus({ preventScroll: true }); } catch (e) { range.focus(); }
       });
     });
