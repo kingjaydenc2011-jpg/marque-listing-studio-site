@@ -1,0 +1,324 @@
+[
+  {
+    "family": "Playfair Display",
+    "style": "italic",
+    "weight": 400,
+    "file": "playfair-display-400i.ttf",
+    "bytes": 110816
+  },
+  {
+    "family": "Playfair Display",
+    "style": "italic",
+    "weight": 500,
+    "file": "playfair-display-500i.ttf",
+    "bytes": 111168
+  },
+  {
+    "family": "Playfair Display",
+    "style": "italic",
+    "weight": 600,
+    "file": "playfair-display-600i.ttf",
+    "bytes": 111208
+  },
+  {
+    "family": "Playfair Display",
+    "style": "normal",
+    "weight": 400,
+    "file": "playfair-display-400.ttf",
+    "bytes": 123240
+  },
+  {
+    "family": "Playfair Display",
+    "style": "normal",
+    "weight": 500,
+    "file": "playfair-display-500.ttf",
+    "bytes": 123608
+  },
+  {
+    "family": "Playfair Display",
+    "style": "normal",
+    "weight": 600,
+    "file": "playfair-display-600.ttf",
+    "bytes": 123672
+  },
+  {
+    "family": "Playfair Display",
+    "style": "normal",
+    "weight": 700,
+    "file": "playfair-display-700.ttf",
+    "bytes": 123536
+  },
+  {
+    "family": "Playfair Display",
+    "style": "normal",
+    "weight": 800,
+    "file": "playfair-display-800.ttf",
+    "bytes": 123608
+  },
+  {
+    "family": "Manrope",
+    "style": "normal",
+    "weight": 400,
+    "file": "manrope-400.ttf",
+    "bytes": 96200
+  },
+  {
+    "family": "Manrope",
+    "style": "normal",
+    "weight": 500,
+    "file": "manrope-500.ttf",
+    "bytes": 96300
+  },
+  {
+    "family": "Manrope",
+    "style": "normal",
+    "weight": 600,
+    "file": "manrope-600.ttf",
+    "bytes": 96348
+  },
+  {
+    "family": "Manrope",
+    "style": "normal",
+    "weight": 700,
+    "file": "manrope-700.ttf",
+    "bytes": 96188
+  },
+  {
+    "family": "Manrope",
+    "style": "normal",
+    "weight": 800,
+    "file": "manrope-800.ttf",
+    "bytes": 96816
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "italic",
+    "weight": 400,
+    "file": "cormorant-garamond-400i.ttf",
+    "bytes": 293036
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "italic",
+    "weight": 500,
+    "file": "cormorant-garamond-500i.ttf",
+    "bytes": 293244
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "italic",
+    "weight": 600,
+    "file": "cormorant-garamond-600i.ttf",
+    "bytes": 293312
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "normal",
+    "weight": 400,
+    "file": "cormorant-garamond-400.ttf",
+    "bytes": 290236
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "normal",
+    "weight": 500,
+    "file": "cormorant-garamond-500.ttf",
+    "bytes": 290496
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "normal",
+    "weight": 600,
+    "file": "cormorant-garamond-600.ttf",
+    "bytes": 290392
+  },
+  {
+    "family": "Cormorant Garamond",
+    "style": "normal",
+    "weight": 700,
+    "file": "cormorant-garamond-700.ttf",
+    "bytes": 289992
+  },
+  {
+    "family": "Archivo",
+    "style": "normal",
+    "weight": 400,
+    "file": "archivo-400.ttf",
+    "bytes": 110708
+  },
+  {
+    "family": "Archivo",
+    "style": "normal",
+    "weight": 500,
+    "file": "archivo-500.ttf",
+    "bytes": 112136
+  },
+  {
+    "family": "Archivo",
+    "style": "normal",
+    "weight": 600,
+    "file": "archivo-600.ttf",
+    "bytes": 111872
+  },
+  {
+    "family": "Archivo",
+    "style": "normal",
+    "weight": 700,
+    "file": "archivo-700.ttf",
+    "bytes": 111948
+  },
+  {
+    "family": "Space Grotesk",
+    "style": "normal",
+    "weight": 400,
+    "file": "space-grotesk-400.ttf",
+    "bytes": 69360
+  },
+  {
+    "family": "Space Grotesk",
+    "style": "normal",
+    "weight": 500,
+    "file": "space-grotesk-500.ttf",
+    "bytes": 69416
+  },
+  {
+    "family": "Space Grotesk",
+    "style": "normal",
+    "weight": 600,
+    "file": "space-grotesk-600.ttf",
+    "bytes": 69356
+  },
+  {
+    "family": "Space Grotesk",
+    "style": "normal",
+    "weight": 700,
+    "file": "space-grotesk-700.ttf",
+    "bytes": 69308
+  },
+  {
+    "family": "Lora",
+    "style": "italic",
+    "weight": 400,
+    "file": "lora-400i.ttf",
+    "bytes": 137328
+  },
+  {
+    "family": "Lora",
+    "style": "italic",
+    "weight": 500,
+    "file": "lora-500i.ttf",
+    "bytes": 138288
+  },
+  {
+    "family": "Lora",
+    "style": "normal",
+    "weight": 400,
+    "file": "lora-400.ttf",
+    "bytes": 132188
+  },
+  {
+    "family": "Lora",
+    "style": "normal",
+    "weight": 500,
+    "file": "lora-500.ttf",
+    "bytes": 132320
+  },
+  {
+    "family": "Lora",
+    "style": "normal",
+    "weight": 600,
+    "file": "lora-600.ttf",
+    "bytes": 132672
+  },
+  {
+    "family": "Lora",
+    "style": "normal",
+    "weight": 700,
+    "file": "lora-700.ttf",
+    "bytes": 132124
+  },
+  {
+    "family": "Jost",
+    "style": "normal",
+    "weight": 300,
+    "file": "jost-300.ttf",
+    "bytes": 58904
+  },
+  {
+    "family": "Jost",
+    "style": "normal",
+    "weight": 400,
+    "file": "jost-400.ttf",
+    "bytes": 58796
+  },
+  {
+    "family": "Jost",
+    "style": "normal",
+    "weight": 500,
+    "file": "jost-500.ttf",
+    "bytes": 58936
+  },
+  {
+    "family": "Jost",
+    "style": "normal",
+    "weight": 600,
+    "file": "jost-600.ttf",
+    "bytes": 58936
+  },
+  {
+    "family": "Jost",
+    "style": "normal",
+    "weight": 700,
+    "file": "jost-700.ttf",
+    "bytes": 58880
+  },
+  {
+    "family": "DM Serif Display",
+    "style": "italic",
+    "weight": 400,
+    "file": "dm-serif-display-400i.ttf",
+    "bytes": 68312
+  },
+  {
+    "family": "DM Serif Display",
+    "style": "normal",
+    "weight": 400,
+    "file": "dm-serif-display-400.ttf",
+    "bytes": 70348
+  },
+  {
+    "family": "Sora",
+    "style": "normal",
+    "weight": 300,
+    "file": "sora-300.ttf",
+    "bytes": 46240
+  },
+  {
+    "family": "Sora",
+    "style": "normal",
+    "weight": 400,
+    "file": "sora-400.ttf",
+    "bytes": 46040
+  },
+  {
+    "family": "Sora",
+    "style": "normal",
+    "weight": 500,
+    "file": "sora-500.ttf",
+    "bytes": 46136
+  },
+  {
+    "family": "Sora",
+    "style": "normal",
+    "weight": 600,
+    "file": "sora-600.ttf",
+    "bytes": 46216
+  },
+  {
+    "family": "Sora",
+    "style": "normal",
+    "weight": 700,
+    "file": "sora-700.ttf",
+    "bytes": 46152
+  }
+]
