@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MARQUE Listing Studio turns one listing's photos into a full launch set: print-ready flyer, social graphics and, with Complete, a vertical and widescreen film. From $49, one listing, one-time price.">
-  <meta name="theme-color" content="#F3EFE5">
+  <meta name="theme-color" content="#08080A">
   <title>MARQUE — Turn listing photos into a launch set</title>
   <link rel="canonical" href="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/">
   <meta property="og:type" content="website">
@@ -30,7 +30,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="v2-top">
     <div class="wrap v2-top-in">
-      <a class="v2-brand" href="#main" aria-label="MARQUE Listing Studio home">MARQUE<span>.</span> <small>Listing Studio</small></a>
+      <a class="v2-brand" href="#main" aria-label="MARQUE Listing Studio home"><img class="v2-brand-m" src="assets/marque-m.png" width="320" height="189" alt=""><span class="v2-brand-text">MARQUE<span class="v2-dot">.</span> <small>Listing Studio</small></span></a>
       <a class="v2-top-link" href="#work">See the work</a>
       <a class="btn btn-primary v2-top-cta" href="#sample">Get a free sample</a>
     </div>
@@ -38,12 +38,15 @@
 
   <main id="main">
     <section class="hero">
-      <div class="wrap">
+      <img class="hero-bg" src="assets/hero-dusk.jpg" width="1672" height="941" alt="Dusk exterior of the fictional sample property: a timber and glass house with lit rooms, stone chimney and a terrace." fetchpriority="high" decoding="async">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap hero-in">
         <p class="eyebrow">Listing launch set · one listing at a time</p>
         <h1>Your listing photos,<br>turned into a <em>full launch set.</em></h1>
+        <span class="hero-rule" aria-hidden="true"></span>
         <p class="hero-sub">Send five photos of one listing. Get a print-ready flyer, social graphics and — with Complete — a vertical and a widescreen film, all built from the same photos and details.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#sample">Get a free sample</a>
+          <a class="btn btn-lime" href="#sample">Get a free sample</a>
           <a class="btn btn-quiet" href="#work">See the work</a>
         </div>
         <ul class="hero-facts">
@@ -52,10 +55,7 @@
           <li>Graphics from $49</li>
           <li>Complete $99</li>
         </ul>
-        <figure class="hero-wide">
-          <img src="v2/house-wide.jpg" width="1600" height="900" alt="Exterior of the fictional sample property: timber and glass house with a terrace and lawn.">
-        </figure>
-        <p class="caption">Sample media from the fictional demo listing, not a real client property.</p>
+        <p class="caption hero-cap">Sample media from the fictional demo listing, not a real client property.</p>
       </div>
     </section>
 
@@ -66,14 +66,30 @@
           <h2>One photo goes in. A launch set comes out.</h2>
           <p>Real sample files from the demo listing. Left: a listing photo. Right: an asset built from that photo and the listing details.</p>
         </div>
-        <div class="ba-grid">
-          <article class="ba-card">
-            <div class="ba-pair">
-              <figure><img src="v2/before-kitchen.jpg" width="800" height="1000" alt="Sample listing photo of a kitchen before any design work." loading="lazy"><span class="ba-tag">Photo</span></figure>
-              <figure class="ba-after"><img src="v2/after-flyer.jpg" width="800" height="1000" alt="Print-ready sample flyer built from the listing photos, marked SAMPLE DEMO." loading="lazy"><span class="ba-tag after">Flyer</span></figure>
-            </div>
+        <article class="ba-feature" data-ba>
+          <div class="ba-stage">
+            <figure class="ba-layer ba-before">
+              <img src="v2/before-kitchen.jpg" width="800" height="1000" alt="Sample listing photo of a kitchen before any design work." loading="lazy" decoding="async">
+              <span class="ba-tag">Photo</span>
+            </figure>
+            <figure class="ba-layer ba-after">
+              <img src="v2/after-flyer.jpg" width="800" height="1000" alt="Print-ready sample flyer built from the listing photos, marked SAMPLE DEMO." loading="lazy" decoding="async">
+              <span class="ba-tag after">Flyer</span>
+            </figure>
+            <span class="ba-handle" aria-hidden="true"><span class="ba-knob"></span></span>
+            <input class="ba-range" type="range" min="0" max="100" step="1" value="55" aria-label="Compare the listing photo with the finished flyer: drag the handle or use the arrow keys">
+          </div>
+          <div class="ba-info">
             <div class="ba-body"><h3>Print-ready flyer</h3><p>US Letter PDF, built from the same photos and listing details. In Graphics, Complete and Standard.</p></div>
-          </article>
+            <p class="ba-hint">Drag the handle, or use the slider, arrow keys or buttons, to reveal the flyer.</p>
+            <div class="ba-controls" role="group" aria-label="Before and after view">
+              <button type="button" class="ba-btn" data-ba-set="100" aria-pressed="false">Photo</button>
+              <button type="button" class="ba-btn" data-ba-set="55" aria-pressed="true">Split</button>
+              <button type="button" class="ba-btn" data-ba-set="0" aria-pressed="false">Flyer</button>
+            </div>
+          </div>
+        </article>
+        <div class="ba-grid">
           <article class="ba-card">
             <div class="ba-pair">
               <figure><img src="v2/before-pool.jpg" width="800" height="1000" alt="Sample listing photo of a pool terrace before any design work." loading="lazy"><span class="ba-tag">Photo</span></figure>
@@ -224,5 +240,6 @@
   </footer>
 
   <script src="form-target.js"></script>
+  <script src="ba-reveal.js"></script>
 </body>
 </html>
