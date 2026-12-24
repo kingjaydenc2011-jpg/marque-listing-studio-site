@@ -11,6 +11,8 @@
     function paint(v, glide) {
       v = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
       stage.style.setProperty('--pos', v + '%');
+      /* near either edge, keep the round handle fully inside the photo instead of half cut off */
+      stage.style.setProperty('--knob-x', v < 9 ? '29px' : v > 91 ? '-29px' : '0px');
       if (String(range.value) !== String(v)) range.value = v;
       Array.prototype.forEach.call(btns, function (b) {
         b.setAttribute('aria-pressed', Number(b.getAttribute('data-ba-set')) === v ? 'true' : 'false');
