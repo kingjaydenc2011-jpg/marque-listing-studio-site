@@ -118,13 +118,13 @@
   handle("v2Form", "v2Status",
     { required: [{ name: "name", label: "your name" }, { name: "email", label: "your email" }, { name: "town", label: "your town and state" }], email: true, permission: true },
     function (b) {
-      return { subject: "Free sample flyer request — " + (b.name || ""), body: lines(b, ["name", "brokerage", "email", "town", "package", "note"]) + "\n\nI own the photos I will send, or I have written permission to use them." };
+      return { subject: "Start a listing request — " + (b.name || ""), body: lines(b, ["name", "brokerage", "email", "town", "package", "note"]) + "\n\nI own the photos I will send, or I have written permission to use them." };
     });
 
   handle("sampleForm", "sampleStatus",
     { required: [{ name: "name", label: "your name" }, { name: "email", label: "your email" }], email: true, permission: true },
     function (b) {
-      return { subject: "Free sample flyer request — " + (b.name || ""), body: lines(b, ["name", "brokerage", "email", "phone", "town", "packageId", "note"]) + "\n\nI own the photos I will send, or I have written permission to use them." };
+      return { subject: "Start a listing request — " + (b.name || ""), body: lines(b, ["name", "brokerage", "email", "phone", "town", "packageId", "note"]) + "\n\nI own the photos I will send, or I have written permission to use them." };
     });
 
   handle("requestForm", "requestStatus",
