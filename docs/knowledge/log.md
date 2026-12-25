@@ -58,3 +58,10 @@
 - No hero markup or style was changed, so the header fixes, the non-overlapping cards and the light sections from `004956f` stay. Only `home.css` changed its query string to `?v=5` so the browser fetches the current file, and the two unused `assets/home/hero-find*.jpg` files were removed from the tree.
 - Re-checked at 1440, 1280, 1121, 1025, 900, 768, 390 and 320 px: no card overlap, no header item overlap or overflow, no sideways scroll, no console errors; all copy, buttons, pills and labels present. Cards stay hidden below 1025 px. Not checked: Safari, Firefox, physical phones, live site.
 - Known leftover: the hero foot line (caption and SCROLL) uses its own horizontal padding, so below 1280 px it sits flush with the screen edge. This comes from `dc137e4` and is also visible in the screenshot; left unchanged.
+
+## 2026-12-25 — Hero sample cards show at every width
+- Jayden asked to put the three sample cards (Flyer, Social, Film) on the front page at all widths. Before this, `.hero-stage` was `display: none` below 1025 px, so the cards were hidden under the copy on tablets and phones.
+- `home.css`: `.hero-stage` is now `display: block` at every width, with `max-width: 560px; margin: 6px auto 0`. Below 1025 px the cards sit in the single-column hero, under the copy and pills. The percentage card positions and the stage aspect ratio did not change, so the cards still do not overlap.
+- `index.html`: `home.css?v=6`.
+- Checked at 1440, 1280, 1121, 1025, 900, 768, 390 and 320 px: all three cards visible, no card overlap, all cards inside the stage box, SAMPLE / DEMO tag and FLYER / SOCIAL / FILM labels present, no sideways scroll, no page errors. Screenshots saved at 900, 390 and 320 px in `.review/cards-*.png`.
+- Prices, SAMPLE / DEMO labels, the form, PayPal and Venmo links, `tour3d/`, `services.html`, `request.html` and `alderwood.html` are unchanged. Not pushed.

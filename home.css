@@ -140,7 +140,7 @@ section[id] { scroll-margin-top: 72px; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; animation: fadeUp .8s .64s var(--ease) both; }
 .hero-facts li { padding: 8px 14px; border: 1px solid rgba(179, 154, 112, .5); border-radius: 999px; background: rgba(23, 28, 25, .34); font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(241, 235, 221, .88); }
 
-.hero-stage { display: none; position: relative; width: 100%; aspect-ratio: 1 / .98; perspective: 1400px; perspective-origin: 50% 42%; transform-style: preserve-3d; animation: fadeIn .9s .4s ease both; }
+.hero-stage { display: block; position: relative; width: 100%; max-width: 560px; margin: 6px auto 0; aspect-ratio: 1 / .98; perspective: 1400px; perspective-origin: 50% 42%; transform-style: preserve-3d; animation: fadeIn .9s .4s ease both; }
 .hero-card { position: absolute; margin: 0; overflow: hidden; border-radius: 6px; border: 1px solid rgba(241, 235, 221, .26); background: var(--midnight); box-shadow: 0 40px 72px -30px rgba(0, 0, 0, .82);
   transform: translate3d(calc(var(--mx, 0) * var(--k, 1) * 8px), calc(var(--my, 0) * var(--k, 1) * 8px), 0) rotateY(calc(var(--ry) + var(--mx, 0) * 4deg)) rotateX(calc(var(--rx) - var(--my, 0) * 4deg)) rotateZ(var(--r));
   transition: transform .5s var(--ease); will-change: transform; }
@@ -393,7 +393,6 @@ h2 em { font-style: italic; color: var(--bronze); }
   .hero { padding-top: 78px; }
   .hero-in { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; }
   .hero h1 { font-size: clamp(43px, 4vw, 54px); }
-  .hero-stage { display: block; }
   .hero-foot-in { padding: 16px 0 18px; font-size: 12px; }
   .start-in { grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr); gap: clamp(36px, 5vw, 72px); }
   .start-form { padding: 36px 34px; }
