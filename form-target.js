@@ -59,13 +59,16 @@
         var v = (body[r.name] || "").toString().trim();
         if (!v) missing.push(r.label);
       });
+      var eField = rules.emailField || "email";
+      var eVal = (body[eField] || "").toString().trim();
       if (rules.email && body.email && !EMAIL_RE.test(body.email.toString().trim())) badEmail = true;
+      if (rules.emailField && eVal.indexOf("@") !== -1 && !EMAIL_RE.test(eVal)) badEmail = true;
       if (rules.permission && !body.photoPermission) missingPerm = true;
 
       if (missing.length || badEmail || missingPerm) {
         var names = [];
         rules.required.forEach(function (r) { if (!(body[r.name] || "").toString().trim()) names.push(r.name); });
-        if (badEmail) names.push("email");
+        if (badEmail) names.push(eField);
         if (missingPerm) names.push("photoPermission");
         markInvalid(form, names);
         var parts = [];
@@ -128,11 +131,11 @@
     });
 
   handle("requestForm", "requestStatus",
-    { required: [{ name: "packageId", label: "a package" }, { name: "propertyAddress", label: "the property address" }, { name: "customerName", label: "your name" }, { name: "email", label: "your email" }], email: true, permission: true },
+    { required: [{ name: "packageId", label: "a package" }, { name: "propertyAddress", label: "the property address" }, { name: "customerName", label: "your name" }, { name: "contact", label: "your email or phone" }], emailField: "contact", permission: false },
     function (b) {
-      var skip = { photos: 1, companyWebsite: 1, photoPermission: 1 };
+      var skip = { companyWebsite: 1 };
       var text = Object.keys(b).filter(function (k) { return !skip[k] && b[k]; }).map(function (k) { return k + ": " + b[k]; }).join("\n");
-      return { subject: "Listing package request — " + (b.customerName || ""), body: text + "\n\nPhotos: I will send up to 12 photos (JPG, PNG or WebP, up to 25 MB each) in my reply.\n\nI own the photos I will send, or I have written permission to use them." };
+      return { subject: "Listing package request - " + (b.customerName || ""), body: text + "\n\nPhotos: MARQUE asks for five photos (JPG, PNG or WebP, up to 25 MB each) by email after this request." };
     });
 
   // Preselect the package on request.html from ?package=graphics|complete|standard

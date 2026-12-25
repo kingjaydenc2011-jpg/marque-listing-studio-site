@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F0E7">
   <title>Request a listing package — MARQUE Listing Studio</title>
-  <meta name="description" content="Request a MARQUE listing package. Send your property details, photos and package choice. No payment is collected on this site.">
+  <meta name="description" content="Request a MARQUE listing package. Send five short details and a package choice. MARQUE replies by email. No payment is collected on this site.">
   <link rel="canonical" href="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/request.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MARQUE Listing Studio">
   <meta property="og:url" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/request.html">
   <meta property="og:title" content="Request a listing package — MARQUE Listing Studio">
-  <meta property="og:description" content="Tell MARQUE about the property and choose Graphics ($49), Complete ($99) or Standard ($149). No payment is collected on this site.">
+  <meta property="og:description" content="Choose Graphics ($49), Complete ($99) or Standard ($149). MARQUE replies by email for photos and details. No payment is collected on this site.">
   <meta property="og:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/share-card-1200x630.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
   <meta property="og:image:alt" content="MARQUE Listing Studio — your listing photos, turned into a full launch set. Daylight sample home.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Request a listing package — MARQUE Listing Studio">
-  <meta name="twitter:description" content="Tell MARQUE about the property and choose Graphics ($49), Complete ($99) or Standard ($149). No payment is collected on this site.">
+  <meta name="twitter:description" content="Choose Graphics ($49), Complete ($99) or Standard ($149). MARQUE replies by email for photos and details. No payment is collected on this site.">
   <meta name="twitter:image" content="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/assets/share-card-1200x630.jpg">
   <meta name="twitter:image:alt" content="MARQUE Listing Studio — your listing photos, turned into a full launch set. Daylight sample home.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -42,7 +42,7 @@
   <main class="req-wrap" id="main">
     <div class="req-head">
       <div><div class="site-eyebrow">Start a listing package</div><h1>Tell us about the property.</h1></div>
-      <p>Send the details and up to 12 photos. MARQUE reviews the request, confirms the scope with you, and prepares your materials. No payment is collected on this site.</p>
+      <p>Send five short details. MARQUE replies by email, asks for the photos and any other details then, confirms the scope and price in writing, and prepares your materials. No payment is collected on this site.</p>
     </div>
 
     <div class="req-steps" aria-label="How it works">
@@ -54,58 +54,22 @@
 
     <div class="req-form-card">
       <form id="requestForm" novalidate>
-        <h2>Property &amp; package</h2>
+        <h2>Start a listing package</h2>
         <p id="requestPricingNote">Package prices are per listing in US dollars. MARQUE confirms scope and price in writing before work starts. No payment is collected on this site. If a detail needed to build is missing, MARQUE asks for it before work starts.</p>
         <fieldset>
-          <legend>The property</legend>
-          <div class="form-grid">
-            <div class="form-row"><label for="r-package">Package</label><select id="r-package" name="packageId" required><option value="">Choose a package…</option><option value="graphics">Graphics — $49</option><option value="complete">Complete — $99 (recommended)</option><option value="standard">Standard — $149</option></select></div>
-            <div class="form-row"><label for="r-address">Property address</label><input id="r-address" name="propertyAddress" type="text" maxlength="120" required placeholder="142 Maple Hollow Road" autocomplete="street-address"></div>
-            <div class="form-row"><label for="r-location">City, state &amp; postal code</label><input id="r-location" name="propertyLocation" type="text" maxlength="100" placeholder="Chattanooga, TN 37402"></div>
-            <div class="form-row"><label for="r-price">Asking price <span>needed to build</span></label><input id="r-price" name="price" type="text" inputmode="decimal" maxlength="20" placeholder="289,900"></div>
-            <div class="form-row"><label for="r-beds">Bedrooms</label><input id="r-beds" name="beds" type="number" min="0" max="100" step="1" placeholder="4"></div>
-            <div class="form-row"><label for="r-baths">Bathrooms</label><input id="r-baths" name="baths" type="number" min="0" max="100" step="0.5" placeholder="3"></div>
-            <div class="form-row"><label for="r-sqft">Square feet</label><input id="r-sqft" name="sqft" type="number" min="0" max="10000000" step="1" placeholder="2,400"></div>
-            <div class="form-row"><label for="r-headline">Listing headline <span>optional</span></label><input id="r-headline" name="headline" type="text" maxlength="120" placeholder="A light-filled home near the ridge"></div>
-            <div class="form-row full"><label for="r-description">Short property description <span>optional</span></label><textarea id="r-description" name="description" maxlength="900" rows="3" placeholder="A few factual lines about the home, its setting and what makes it stand out."></textarea></div>
-            <div class="form-row full"><label for="r-features">Features <span>at least one needed to build · separate with commas</span></label><input id="r-features" name="features" type="text" maxlength="600" placeholder="Screened porch, updated kitchen, fenced garden"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Photos</legend>
-          <label class="req-upload" for="r-photos">
-            <input id="r-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-            <small id="photoNote">JPG, PNG or WebP (no HEIC) · up to 12 photos, 25 MB each.</small>
-          </label>
-        </fieldset>
-
-        <fieldset>
-          <legend>Your details</legend>
+          <legend>The listing</legend>
           <div class="form-grid">
             <div class="form-row"><label for="r-name">Your name</label><input id="r-name" name="customerName" type="text" maxlength="80" required autocomplete="name"></div>
-            <div class="form-row"><label for="r-brokerage">Brokerage <span>optional</span></label><input id="r-brokerage" name="brokerage" type="text" maxlength="100" autocomplete="organization"></div>
-            <div class="form-row"><label for="r-email">Email</label><input id="r-email" name="email" type="email" maxlength="120" required autocomplete="email"></div>
-            <div class="form-row"><label for="r-phone">Phone <span>optional</span></label><input id="r-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Branding on the materials <span style="text-transform:none;letter-spacing:0;font-weight:500;opacity:.7">· optional, defaults to your details above</span></legend>
-          <div class="form-grid">
-            <div class="form-row"><label for="r-agent-name">Agent name on materials</label><input id="r-agent-name" name="agentName" type="text" maxlength="80" placeholder="Defaults to your name"></div>
-            <div class="form-row"><label for="r-agent-title">Title</label><input id="r-agent-title" name="agentTitle" type="text" maxlength="90" placeholder="REALTOR® · Listing Specialist"></div>
-            <div class="form-row"><label for="r-agent-phone">Phone on materials</label><input id="r-agent-phone" name="agentPhone" type="tel" maxlength="40" placeholder="Defaults to your phone"></div>
-            <div class="form-row"><label for="r-agent-email">Email on materials</label><input id="r-agent-email" name="agentEmail" type="email" maxlength="120" placeholder="Defaults to your email"></div>
-            <div class="form-row"><label for="r-agent-website">Website <span>optional</span></label><input id="r-agent-website" name="agentWebsite" type="text" maxlength="120" placeholder="yourbrokerage.com"></div>
-            <div class="form-row"><label for="r-notes">Anything else MARQUE should know? <span>optional</span></label><input id="r-notes" name="notes" type="text" maxlength="1000" placeholder="Preferred launch date, special requests, etc."></div>
+            <div class="form-row"><label for="r-email">Email or phone</label><input id="r-email" name="contact" type="text" maxlength="120" required autocomplete="email" placeholder="you@example.com or 706-555-0100"></div>
+            <div class="form-row full"><label for="r-address">Property address</label><input id="r-address" name="propertyAddress" type="text" maxlength="160" required placeholder="142 Maple Hollow Road" autocomplete="street-address"></div>
+            <div class="form-row"><label for="r-package">Package</label><select id="r-package" name="packageId" required><option value="">Choose a package...</option><option value="graphics">Graphics - $49</option><option value="complete">Complete - $99 (recommended)</option><option value="standard">Standard - $149</option></select></div>
+            <div class="form-row"><label for="r-notes">Short note <span>optional</span></label><input id="r-notes" name="notes" type="text" maxlength="300" placeholder="Preferred launch date, anything else"></div>
           </div>
         </fieldset>
         <input type="text" name="companyWebsite" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="req-submit">
-          <div class="form-row full"><label for="r-permission" style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14px;line-height:1.5"><input id="r-permission" name="photoPermission" type="checkbox" value="yes" required style="margin-top:3px;width:auto"><span><b>Photo permission (required).</b> I own these listing photos, or I have written permission to use them for marketing. MARQUE may use them to prepare and deliver this package. The date and time of this confirmation are saved with the request.</span></label></div>
-          <p>MARQUE uses the property details and photos only to prepare and deliver your requested package. No payment details are requested here.</p>
+          <p>After you send the form, MARQUE replies by email and asks for the photos and any other details then. You do not need to send photos now. MARQUE uses the property details only to prepare and deliver your requested package. No payment details are requested here.</p>
           <button type="submit" class="site-btn green">Submit listing request</button>
         </div>
         <div id="requestStatus" class="form-status" role="status" aria-live="polite"></div>
