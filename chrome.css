@@ -1,0 +1,100 @@
+/* MARQUE shared header and footer for services.html, request.html, walkthrough.html and alderwood.html.
+   Same markup, type, spacing and colours as the home page header and footer. Loaded after site.css. */
+@font-face { font-family: 'Marque Serif'; src: url('fonts/dm-serif-display-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Marque Serif'; src: url('fonts/dm-serif-display-400i.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Marque Sans'; src: url('fonts/manrope-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Marque Sans'; src: url('fonts/manrope-500.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Marque Sans'; src: url('fonts/manrope-600.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Marque Sans'; src: url('fonts/manrope-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+
+:root {
+  --mar-midnight: #171C19;
+  --mar-olive: #29382F;
+  --mar-ivory: #F6F1E5;
+  --mar-champagne: #B39A70;
+  --mar-champagne-light: #C6AE85;
+  --mar-bronze: #6B5636;
+  --mar-ink: #1B241F;
+  --mar-gold-line: rgba(179, 154, 112, .45);
+  --mar-serif: 'Marque Serif', Georgia, 'Times New Roman', serif;
+  --mar-sans: 'Marque Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+
+/* ── buttons (same as the home page) ─────────────────────────────────── */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 14px 26px; border-radius: 2px; border: 1px solid transparent; font-family: var(--mar-sans); font-size: 14px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; text-decoration: none; cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+.btn-ghost { background: rgba(23, 28, 25, .28); color: var(--mar-ivory); border-color: rgba(246, 241, 229, .42); }
+.btn-ghost:hover { background: rgba(246, 241, 229, .12); border-color: var(--mar-champagne-light); color: var(--mar-ivory); transform: translateY(-1px); }
+
+/* ── header: warm ivory bar, ink text, champagne button ──────────────── */
+.hd { position: sticky; top: 0; z-index: 80; color: var(--mar-ink); background: rgba(250, 246, 239, .95); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--mar-gold-line); transition: background-color .3s ease, border-color .3s ease, color .3s ease; }
+.hd-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.hd-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; white-space: nowrap; }
+.hd-m { height: 32px; width: auto; flex: none; }
+.hd-brand-text { font-family: var(--mar-sans); font-size: 15px; font-weight: 700; letter-spacing: .16em; color: var(--mar-ink); }
+.hd-dot { color: var(--mar-bronze); letter-spacing: 0; margin-left: -.16em; }
+.hd-brand small { font-family: var(--mar-sans); font-size: 9.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(27, 36, 31, .62); margin-left: 4px; }
+.hd .hd-brand small { display: none; }
+.hd-nav { display: none; align-items: center; gap: 20px; }
+.hd-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-family: var(--mar-sans); font-size: 10.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; white-space: nowrap; color: rgba(27, 36, 31, .82); text-decoration: none; opacity: 1; transition: color .2s ease; }
+.hd-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 9px; height: 1px; background: var(--mar-champagne); transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.hd-nav a:hover { color: var(--mar-bronze); }
+.hd-nav a:hover::after, .hd-nav a[aria-current="page"]::after { transform: scaleX(1); }
+.hd-nav a[aria-current="page"] { color: var(--mar-bronze); }
+.hd-cta { min-height: 44px; padding: 11px 20px; font-size: 12px; letter-spacing: .12em; white-space: nowrap; display: none; background: var(--mar-champagne); color: var(--mar-midnight); border-color: var(--mar-champagne); }
+.hd-cta:hover { background: var(--mar-champagne-light); border-color: var(--mar-champagne-light); color: var(--mar-midnight); transform: translateY(-1px); }
+.hd-m { filter: brightness(0) opacity(.86); }
+.hd-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 46px; height: 46px; padding: 0 12px; border-radius: 2px; border: 1px solid rgba(27, 36, 31, .36); background: rgba(248, 243, 232, .5); cursor: pointer; transition: border-color .3s ease, background-color .3s ease; }
+.hd-toggle-bar { display: block; width: 100%; height: 1.5px; background: var(--mar-ink); transition: transform .3s cubic-bezier(.16, 1, .3, 1), background-color .3s ease; }
+.hd.is-open .hd-toggle-bar:first-child { transform: translateY(3.75px) rotate(45deg); }
+.hd.is-open .hd-toggle-bar:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+.hd-drawer { background: rgba(23, 30, 26, .98); border-top: 1px solid rgba(246, 241, 229, .1); padding: 12px 20px 24px; }
+.hd-drawer nav { display: grid; gap: 0; max-width: 1280px; margin: 0 auto; }
+.hd-drawer a { display: block; padding: 15px 4px; font-family: var(--mar-sans); font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(246, 241, 229, .86); text-decoration: none; border-bottom: 1px solid rgba(246, 241, 229, .08); }
+.hd-drawer a:hover { color: var(--mar-champagne-light); }
+.hd-drawer a.btn { margin-top: 18px; border-bottom: 1px solid rgba(246, 241, 229, .42); padding: 15px 22px; color: var(--mar-ivory); justify-content: center; }
+.hd :focus-visible { outline: 2px solid var(--mar-bronze); outline-offset: 3px; border-radius: 2px; }
+
+/* header at every width, same breakpoints as the home page */
+@media (min-width: 561px) {
+  .wrap { padding: 0 28px; }
+  .hd-cta { display: inline-flex; }
+}
+@media (min-width: 761px) {
+  .wrap { padding: 0 36px; }
+  .hd-nav { display: flex; }
+  .hd-nav .hd-nav-extra { display: none; }
+}
+@media (min-width: 1025px) {
+  .wrap { padding: 0 44px; }
+  .hd-in { min-height: 78px; }
+}
+@media (min-width: 1121px) {
+  .hd-nav .hd-nav-extra { display: inline-flex; }
+  .hd-toggle, .hd-drawer { display: none !important; }
+}
+@media (min-width: 1240px) {
+  .hd .hd-brand small { display: inline; }
+}
+
+/* ── footer (same as the home page) ──────────────────────────────────── */
+.foot { background: #33463B; color: rgba(246, 241, 229, .8); padding: 48px 0 56px; font-family: var(--mar-sans); font-size: 13.5px; border-top: 1px solid rgba(179, 154, 112, .35); margin-top: 0; }
+.foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 40px; }
+.foot-brand { max-width: 360px; }
+.foot-brand p { margin-top: 14px; font-size: 13px; line-height: 1.6; color: rgba(246, 241, 229, .66); }
+.foot .hd-brand-text { color: var(--mar-ivory); }
+.foot .hd-brand small { color: rgba(246, 241, 229, .6); }
+.foot .hd-m { filter: none; }
+.foot-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; max-width: 640px; font-weight: 500; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(246, 241, 229, .84); text-decoration: none; transition: color .2s ease; }
+.foot-links a:hover { color: var(--mar-champagne-light); }
+.foot :focus-visible { outline: 2px solid var(--mar-champagne-light); outline-offset: 3px; border-radius: 2px; }
+@media (max-width: 400px) {
+  .foot { padding: 40px 0 44px; }
+}
+
+.skip-link { font-family: var(--mar-sans); }
+@media (prefers-reduced-motion: reduce) {
+  .hd, .hd-toggle-bar, .hd-nav a, .hd-nav a::after, .btn, .foot-links a { transition: none !important; }
+}
