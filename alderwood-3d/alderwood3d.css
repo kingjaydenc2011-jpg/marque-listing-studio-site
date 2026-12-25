@@ -78,6 +78,12 @@ html, body { background: var(--bg); color: var(--text); font-family: 'Jost', sys
 .tour.running { background: var(--deep); color: #F7F2E6; border-color: var(--deep); box-shadow: none; }
 .tour.running:hover { background: #17392D; }
 
+.tourBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding: 7px 7px 7px 14px; background: rgba(35, 39, 31, 0.05); border-radius: 999px; }
+.tourBar[hidden] { display: none; }
+.tourBar span { font: 600 10.5px/1.35 'Jost', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.tourBar .btn { flex: none; padding: 7px 11px; background: var(--solid); }
+.tourBar .btn[hidden] { display: none; }
+
 .row { display: flex; flex-wrap: wrap; gap: 6px; }
 .row .btn { flex: 1 1 auto; padding: 8px 10px; text-align: center; }
 .help { margin: 10px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
@@ -168,6 +174,7 @@ body.walking .panel, body.walking .lbl { display: none; }
   .panel { top: auto; bottom: 10px; left: 10px; right: 10px; width: auto; max-height: 52vh; padding: 14px 14px 12px; border-radius: 18px; }
   .panel h1 { font-size: 22px; }
   .tour { margin-top: 12px; padding: 12px; }
+  .tourBar span { letter-spacing: 0.06em; }
   .row .btn { padding: 8px 8px; }
 
   #roomChip { top: 72px; padding: 6px 6px 6px 12px; gap: 8px; max-width: calc(100% - 20px); }

@@ -59,15 +59,17 @@ function decorate() {
   const byId = Object.fromEntries(api.rooms.map(r => [r.id, r]));
   const DWELL_MS = 5000, INTRO_MS = 1700;
   const tourBtn = $('tour');
+  const tourBar = $('tourBar'), tourStepEl = $('tourStep'), tourNextBtn = $('tourNext');
   let timer = null, running = false, index = -1;
 
   const tourIdle = () => '<span class="tour-icon" aria-hidden="true">\u25B6</span> Take the auto tour';
-  const tourStop = () => '<span class="tour-icon" aria-hidden="true">■</span> Stop tour';
+  const tourStop = () => '<span class="tour-icon" aria-hidden="true">\u25A0</span> Stop tour';
   function setTourUI(on) {
     running = on;
     tourBtn.classList.toggle('running', on);
     tourBtn.setAttribute('aria-pressed', String(on));
     tourBtn.innerHTML = on ? tourStop() : tourIdle();
+    tourBar.hidden = !on;
   }
   function stopTour(returnToOverview) {
     if (!running) return;
@@ -82,24 +84,33 @@ function decorate() {
     if (!running) return;
     index += 1;
     if (index >= TOUR.length) {                            // finale: back to the full house
-      timer = setTimeout(() => { if (running) { setTourUI(false); api.exitSingle(); } }, DWELL_MS);
+      tourStepEl.textContent = 'Finale · the whole house';
+      tourNextBtn.hidden = true;
+      timer = setTimeout(() => { if (running) { setTourUI(false); $('info').hidden = true; api.exitSingle(); } }, DWELL_MS);
       return;
     }
     const room = byId[TOUR[index]];
-    if (room) api.showSingle(room);                        // engine handles the 900 ms eased flight + wall cutaway
+    if (room) {
+      api.showSingle(room);                                // engine handles the 900 ms eased flight + wall cutaway
+      tourStepEl.textContent = 'Room ' + (index + 1) + ' of ' + TOUR.length + ' · ' + room.name;
+      tourNextBtn.hidden = false;
+    }
     timer = setTimeout(tourStep, DWELL_MS);
   }
+  tourNextBtn.onclick = () => { if (!running) return; clearTimeout(timer); timer = null; tourStep(); };
   tourBtn.onclick = () => {
     if (running) { stopTour(true); return; }
     if (walkingNow()) return;
     $('vFull').click();                                    // start from the dollhouse overview
     index = -1;
     setTourUI(true);
+    tourStepEl.textContent = 'Starting the tour…';
+    tourNextBtn.hidden = false;
     timer = setTimeout(tourStep, INTRO_MS);
   };
   const walkingNow = () => document.body.classList.contains('walking');
   // Any direct interaction with the scene or keyboard cancels the tour so the user stays in control.
-  addEventListener('pointerdown', e => { if (running && !e.target.closest('#tour')) stopTour(true); }, true);
+  addEventListener('pointerdown', e => { if (running && !e.target.closest('#tour, #tourBar')) stopTour(true); }, true);
   addEventListener('wheel', () => { if (running) stopTour(true); }, { capture: true, passive: true });
   addEventListener('keydown', e => {
     if (!running) return;
@@ -150,4 +161,33 @@ function decorate() {
   // The engine computes its first view before it knows the window aspect ratio, so ask for the
   // dollhouse view once here: the house then fits the real window (and the shifted view above).
   $('vFull').click();
+
+  // ---------- Room links: the web address follows the open room (alderwood-3d/#kitchen) ----------
+  const byName = Object.fromEntries(api.rooms.map(r => [r.name, r]));
+  const roomChip = $('roomChip');
+  let linkedRoom = null;
+  function syncRoomLink() {
+    const room = !roomChip.hidden ? byName[$('roomChipName').textContent] : null;
+    const id = room ? room.id : '';
+    if (id === linkedRoom) return;
+    const hadRoom = !!linkedRoom;
+    linkedRoom = id;
+    history.replaceState(null, '', location.pathname + location.search + (id ? '#' + id : ''));
+    if (!id && hadRoom) $('info').hidden = true;           // the room closed (Esc, Exit, another view): its card goes too
+  }
+  new MutationObserver(syncRoomLink).observe(roomChip, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true, characterData: true });
+  function openRoomFromHash() {
+    let id = '';
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
+    const room = byId[id];
+    if (!room) return false;
+    api.showSingle(room);
+    return true;
+  }
+  addEventListener('hashchange', () => {
+    if (running) stopTour(false);
+    if (!openRoomFromHash() && !location.hash) { $('info').hidden = true; api.exitSingle(); }
+  });
+  // Deep link: open the room named in the address straight away.
+  openRoomFromHash();
 }
