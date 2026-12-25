@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MARQUE Listing Studio turns one listing's photos into a full launch set: print-ready flyer, social graphics and, with Complete, a vertical and widescreen film. From $49, one listing, one-time price.">
-  <meta name="theme-color" content="#0B2A21">
+  <meta name="theme-color" content="#171C19">
   <title>MARQUE — Turn listing photos into a launch set</title>
   <link rel="canonical" href="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/">
   <meta property="og:type" content="website">
@@ -25,8 +25,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/home/hero-dusk.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=1">
+  <link rel="preload" as="image" href="assets/home/hero-cinematic.jpg" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/home/hero-cinematic-820.jpg" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="stylesheet" href="home.css?v=2">
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,7 +45,7 @@
         <a href="alderwood.html">3D walkthrough (demo)</a>
         <a href="walkthrough.html">Sample walkthrough (demo)</a>
       </nav>
-      <a class="btn btn-lime hd-cta" href="request.html">Start a listing</a>
+      <a class="btn btn-ghost hd-cta" href="request.html">Start a listing</a>
       <button class="hd-toggle" id="hdToggle" type="button" aria-expanded="false" aria-controls="hdDrawer" aria-label="Open menu">
         <span class="hd-toggle-bar" aria-hidden="true"></span>
         <span class="hd-toggle-bar" aria-hidden="true"></span>
@@ -58,7 +59,7 @@
         <a href="alderwood.html">3D walkthrough (demo)</a>
         <a href="walkthrough.html">Sample walkthrough (demo)</a>
         <a href="services.html">Services page</a>
-        <a class="btn btn-lime" href="request.html">Start a listing</a>
+        <a class="btn btn-ghost" href="request.html">Start a listing</a>
       </nav>
     </div>
   </header>
@@ -67,15 +68,17 @@
 
     <!-- ── ACT I · THE OPENING ─────────────────────────────────────────── -->
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-media" aria-hidden="true">
-        <img src="assets/home/hero-dusk.jpg" width="1600" height="900" alt="" fetchpriority="high" decoding="async" data-hero-img>
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/home/hero-cinematic-820.jpg">
+          <img src="assets/home/hero-cinematic.jpg" width="1600" height="900" alt="Dusk view of a contemporary stone-and-glass house with warm lit windows, used as the cover image for the sample listing." fetchpriority="high" decoding="async">
+        </picture>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-watermark" aria-hidden="true">MARQUE</div>
 
       <div class="wrap hero-in">
         <div class="hero-copy">
-          <p class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Listing launch set · one listing at a time</p>
+          <p class="hero-eyebrow">Listing launch set · one listing at a time</p>
           <h1 id="heroTitle">
             <span class="hl-line"><span>Your listing photos,</span></span>
             <span class="hl-line"><span><em>turned into a full launch set.</em></span></span>
@@ -83,7 +86,7 @@
           <span class="hero-rule" aria-hidden="true"></span>
           <p class="hero-sub">Send five photos of one listing. Get a print-ready flyer, social graphics and — with Complete — a vertical and a widescreen film, all built from the same photos and details.</p>
           <div class="hero-cta">
-            <a class="btn btn-lime" href="request.html">Start a listing</a>
+            <a class="btn btn-gold btn-lg" href="request.html">Start a listing</a>
             <a class="btn btn-ghost" href="#work">See the work</a>
           </div>
           <ul class="hero-facts">
@@ -94,17 +97,17 @@
           </ul>
         </div>
 
-        <div class="hero-stage" aria-hidden="true">
+        <div class="hero-stage">
           <figure class="hero-card card-a">
-            <img src="assets/home/sample-flyer.jpg" width="900" height="1165" alt="" fetchpriority="high" decoding="async">
+            <img src="assets/home/sample-flyer.jpg" width="900" height="1164" alt="Sample print flyer for the fictional 142 Maple Hollow Road listing, marked SAMPLE / DEMO." fetchpriority="high" decoding="async">
             <figcaption><span>Flyer</span></figcaption>
           </figure>
           <figure class="hero-card card-b">
-            <img src="assets/home/sample-square.jpg" width="760" height="760" alt="" decoding="async">
+            <img src="assets/home/sample-square.jpg" width="760" height="760" alt="Sample square social graphic for the fictional listing, marked SAMPLE / DEMO." decoding="async">
             <figcaption><span>Social</span></figcaption>
           </figure>
           <figure class="hero-card card-c">
-            <img src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="" decoding="async">
+            <img src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="Poster frame for the sample vertical listing film, marked SAMPLE / DEMO." decoding="async">
             <figcaption><span>Film</span></figcaption>
           </figure>
           <span class="hero-stage-tag">SAMPLE / DEMO</span>
@@ -125,7 +128,7 @@
         <header class="sec-head" data-reveal>
           <p class="eyebrow"><span>01</span> The launch set · sample files</p>
           <h2 id="workTitle">One photo goes in.<br><em>A launch set comes out.</em></h2>
-          <p class="sec-lead">Real sample files from the fictional demo listing. Drag the handle to see one listing photo become a finished flyer — then see the rest of the set below.</p>
+          <p class="sec-lead">Sample files from the fictional demo listing. Compare one listing photo with the finished flyer, then see the rest of the set below.</p>
         </header>
 
         <article class="ba-feature" data-ba data-reveal>
@@ -136,7 +139,7 @@
                 <span class="ba-tag">Listing photo</span>
               </figure>
               <figure class="ba-layer ba-after">
-                <img src="assets/home/sample-flyer.jpg" width="900" height="1165" alt="Print-ready sample flyer built from the listing photos, marked SAMPLE / DEMO." loading="lazy" decoding="async">
+                <img src="assets/home/sample-flyer.jpg" width="900" height="1164" alt="Print-ready sample flyer built from the listing photos, marked SAMPLE / DEMO." loading="lazy" decoding="async">
                 <span class="ba-tag after">Flyer · SAMPLE / DEMO</span>
               </figure>
               <span class="ba-handle" aria-hidden="true"><span class="ba-knob"></span></span>
@@ -160,7 +163,7 @@
           <article class="set-card set-wide" data-reveal>
             <figure class="film" data-film>
               <img class="film-poster" src="assets/home/sample-wide.jpg" width="1280" height="720" alt="Widescreen poster frame for the sample listing film, marked SAMPLE / DEMO." loading="lazy" decoding="async">
-              <span class="tag tag-lime">SAMPLE / DEMO</span>
+              <span class="tag tag-gold">SAMPLE / DEMO</span>
               <button class="film-play" type="button" data-play aria-label="Play the widescreen sample listing film">
                 <span class="play-ico" aria-hidden="true"></span><span>Play film</span>
               </button>
@@ -178,7 +181,7 @@
           <article class="set-card set-square" data-reveal>
             <figure class="set-art">
               <img src="assets/home/sample-square.jpg" width="760" height="760" alt="Square sample social graphic for the fictional listing, marked SAMPLE / DEMO." loading="lazy" decoding="async">
-              <span class="tag">SAMPLE / DEMO</span>
+              <span class="tag tag-dark">SAMPLE / DEMO</span>
             </figure>
             <div class="set-body">
               <span class="set-no">03</span>
@@ -190,14 +193,17 @@
           </article>
 
           <article class="set-card set-phone" data-reveal>
-            <figure class="phone-frame">
-              <div class="film film-tall" data-film>
-                <img class="film-poster" src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="Vertical poster frame for the sample listing film, marked SAMPLE / DEMO." loading="lazy" decoding="async">
-                <span class="tag tag-lime">SAMPLE / DEMO</span>
-                <button class="film-play film-play-tall" type="button" data-play aria-label="Play the vertical sample listing film">
-                  <span class="play-ico" aria-hidden="true"></span><span>Play</span>
-                </button>
-                <video class="film-video" data-src="sample-pack/SAMPLE-DEMO-video-1080x1920.mp4" poster="assets/home/sample-vertical.jpg" controls playsinline preload="none" aria-label="Vertical sample listing film for the fictional demo listing"></video>
+            <figure class="phone-scene">
+              <img class="scene-bg" src="assets/home/room-scene.jpg" width="1000" height="750" alt="Warm living room interior used as a backdrop for the sample phone mockup." loading="lazy" decoding="async">
+              <div class="phone-frame">
+                <div class="film film-tall" data-film>
+                  <img class="film-poster" src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="Vertical poster frame for the sample listing film, shown on a phone and marked SAMPLE / DEMO." loading="lazy" decoding="async">
+                  <span class="tag tag-gold">SAMPLE / DEMO</span>
+                  <button class="film-play film-play-tall" type="button" data-play aria-label="Play the vertical sample listing film">
+                    <span class="play-ico" aria-hidden="true"></span><span>Play</span>
+                  </button>
+                  <video class="film-video" data-src="sample-pack/SAMPLE-DEMO-video-1080x1920.mp4" poster="assets/home/sample-vertical.jpg" controls playsinline preload="none" aria-label="Vertical sample listing film for the fictional demo listing"></video>
+                </div>
               </div>
             </figure>
             <div class="set-body">
@@ -211,8 +217,8 @@
 
           <article class="set-card set-flyer" data-reveal>
             <figure class="set-art set-art-paper">
-              <img src="assets/home/sample-flyer.jpg" width="900" height="1165" alt="Print-ready sample flyer for the fictional 142 Maple Hollow Road listing, marked SAMPLE / DEMO." loading="lazy" decoding="async">
-              <span class="tag tag-forest">SAMPLE / DEMO</span>
+              <img src="assets/home/sample-flyer.jpg" width="900" height="1164" alt="Print-ready sample flyer for the fictional 142 Maple Hollow Road listing, marked SAMPLE / DEMO." loading="lazy" decoding="async">
+              <span class="tag tag-dark">SAMPLE / DEMO</span>
             </figure>
             <div class="set-body">
               <span class="set-no">05</span>
@@ -222,20 +228,6 @@
               </div>
             </div>
           </article>
-
-          <a class="set-card set-3d" href="alderwood.html" data-reveal>
-            <figure class="set-art">
-              <img src="assets/home/alderwood-3d.jpg" width="1200" height="675" alt="SAMPLE / DEMO: a live view of the 3D walkthrough of the fictional Alderwood House, seen from above as a cutaway model." loading="lazy" decoding="async">
-              <span class="tag">SAMPLE / DEMO</span>
-            </figure>
-            <div class="set-body">
-              <span class="set-no">06</span>
-              <div>
-                <h3>Interactive 3D property demo</h3>
-                <p>Walk the fictional Alderwood House in real-time 3D in your browser. <span class="set-link">Open the 3D walkthrough <span aria-hidden="true">→</span></span></p>
-              </div>
-            </div>
-          </a>
         </div>
 
         <p class="caption">Every sample file is marked SAMPLE / DEMO. The demo listing is fictional; no client work is shown because MARQUE is new.</p>
@@ -247,11 +239,28 @@
       </div>
     </section>
 
-    <!-- ── ACT III · PACKAGES ──────────────────────────────────────────── -->
+    <!-- ── ACT III · 3D FEATURE (DARK) ─────────────────────────────────── -->
+    <section class="feature" id="feature" aria-labelledby="featureTitle">
+      <div class="wrap feature-in">
+        <div class="feature-copy" data-reveal>
+          <p class="eyebrow eyebrow-dark"><span>02</span> 3D walkthrough · demo</p>
+          <h2 id="featureTitle">Walk the house <em>before you step inside.</em></h2>
+          <p class="feature-lead">A sample 3D walkthrough built for the fictional Alderwood House. Move through the rooms in your browser to see how a property demo can feel.</p>
+          <p class="feature-note">SAMPLE / DEMO. The house is fictional. The walkthrough is a demo and is not part of a package.</p>
+          <a class="btn btn-gold" href="alderwood.html">Open the 3D walkthrough <span aria-hidden="true">→</span></a>
+        </div>
+        <figure class="feature-media" data-reveal>
+          <img src="assets/home/alderwood-3d.jpg" width="1200" height="676" alt="SAMPLE / DEMO: a live view of the 3D walkthrough of the fictional Alderwood House, seen from above as a cutaway model." loading="lazy" decoding="async">
+          <span class="tag tag-gold">SAMPLE / DEMO</span>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ── ACT IV · PACKAGES ───────────────────────────────────────────── -->
     <section class="sec packages" id="packages" aria-labelledby="pkgTitle">
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="eyebrow"><span>02</span> Packages</p>
+          <p class="eyebrow"><span>03</span> Packages</p>
           <h2 id="pkgTitle">Three packages.<br><em>One listing each.</em></h2>
           <p class="sec-lead">Prices are in US dollars, one-time, per listing. MARQUE confirms scope and price in writing before work starts. No payment is collected on this page.</p>
         </header>
@@ -267,7 +276,7 @@
               <li>Vertical social graphic (1080 × 1920)</li>
               <li>Downloadable ZIP with every file</li>
             </ul>
-            <a class="btn btn-forest" href="request.html?package=graphics">Start with Graphics</a>
+            <a class="btn btn-line" href="request.html?package=graphics">Start with Graphics</a>
           </article>
 
           <article class="pk pk-pick" data-reveal>
@@ -280,7 +289,7 @@
               <li>Widescreen listing film (1920 × 1080)</li>
               <li>Poster frames for both films</li>
             </ul>
-            <a class="btn btn-lime" href="request.html?package=complete">Start with Complete</a>
+            <a class="btn btn-gold" href="request.html?package=complete">Start with Complete</a>
           </article>
 
           <article class="pk" data-reveal>
@@ -291,7 +300,7 @@
               <li>Everything in Complete</li>
               <li>Property presentation page with QR code</li>
             </ul>
-            <a class="btn btn-forest" href="request.html?package=standard">Start with Standard</a>
+            <a class="btn btn-line" href="request.html?package=standard">Start with Standard</a>
           </article>
         </div>
         <p class="pkg-note">Turnaround is counted in business days and starts only when the photos, the listing details and the written permission are in and work is confirmed to start. Revisions cover changes to your supplied details and photos.</p>
@@ -299,43 +308,46 @@
       </div>
     </section>
 
-    <!-- ── ACT IV · HOW IT WORKS ───────────────────────────────────────── -->
+    <!-- ── ACT V · HOW IT WORKS ────────────────────────────────────────── -->
     <section class="sec how" id="how" aria-labelledby="howTitle">
       <div class="wrap">
         <header class="sec-head" data-reveal>
-          <p class="eyebrow"><span>03</span> How it works</p>
+          <p class="eyebrow eyebrow-dark"><span>04</span> How it works</p>
           <h2 id="howTitle">Three steps, and a start date <em>you can trust.</em></h2>
         </header>
         <ol class="steps">
           <li data-reveal>
+            <svg class="step-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="8" width="24" height="17" rx="1.5"/><path d="M5 10l11 8 11-8"/></svg>
             <span class="step-no">01</span>
             <h3>Send the short request</h3>
             <p>Use the five-field request form, or email or message MARQUE. Tell us your name, email or phone, the property address and the package you want. MARQUE replies by email.</p>
           </li>
           <li data-reveal>
+            <svg class="step-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M3 11h26v16H3z"/><circle cx="16" cy="19" r="5"/><path d="M11 11l2-3h6l2 3"/></svg>
             <span class="step-no">02</span>
             <h3>Send five photos and your OK</h3>
             <p>MARQUE asks by email for five listing photos you own or have written permission to use (JPG, PNG or WebP, up to 25 MB each; no HEIC), plus the listing details.</p>
           </li>
           <li data-reveal>
+            <svg class="step-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg>
             <span class="step-no">03</span>
             <h3>The clock starts when the start is confirmed</h3>
             <p>The turnaround clock starts only after the five photos, the listing details and the written permission are in and your start date is confirmed. MARQUE confirms scope and price in writing first.</p>
           </li>
         </ol>
-        <p class="link-row"><a class="btn btn-forest" href="request.html">Start a listing</a></p>
+        <p class="link-row"><a class="btn btn-ghost" href="request.html">Start a listing</a></p>
       </div>
     </section>
 
-    <!-- ── ACT V · START A LISTING ─────────────────────────────────────── -->
+    <!-- ── ACT VI · START A LISTING ────────────────────────────────────── -->
     <section class="start" id="start" aria-labelledby="startTitle">
       <div class="wrap start-in">
         <div class="start-copy">
-          <p class="eyebrow eyebrow-light"><span>04</span> Start a listing</p>
+          <p class="eyebrow eyebrow-dark"><span>05</span> Start a listing</p>
           <h2 id="startTitle">Let’s turn your listing photos into <em>a full launch set.</em></h2>
           <p class="start-lead">Send the short request. MARQUE replies by email, confirms the scope and price in writing, then asks for the five photos and any other details.</p>
           <div class="start-cta">
-            <a class="btn btn-lime" href="request.html">Start a listing</a>
+            <a class="btn btn-gold btn-lg" href="request.html">Start a listing</a>
             <a class="btn btn-ghost" href="mailto:marque.listingstudio@gmail.com?subject=Start%20a%20listing%20%E2%80%94%20MARQUE%20Listing%20Studio">Email MARQUE</a>
             <a class="btn btn-ghost" href="https://m.me/1579478445238808" target="_blank" rel="noopener">Message on Facebook</a>
           </div>
@@ -381,7 +393,7 @@
               <input type="checkbox" name="photoPermission" value="yes" required>
               <span>I own the photos I will send, or I have written permission to use them. I understand MARQUE may use them to prepare and deliver this package.</span>
             </label>
-            <button class="btn btn-forest span2" type="submit">Send start request</button>
+            <button class="btn btn-solid span2" type="submit">Send start request</button>
             <p class="form-status span2" id="v2Status" role="status" aria-live="polite"></p>
             <p class="form-note span2">This form is for a quote or a start request. MARQUE replies by email first. Scope and price are confirmed in writing before work starts. No payment is collected here.</p>
           </form>
@@ -416,6 +428,6 @@
   <script src="form-target.js"></script>
   <script src="ba-reveal.js?v=4"></script>
   <script src="polish.js?v=3" defer></script>
-  <script src="home.js?v=1" defer></script>
+  <script src="home.js?v=2" defer></script>
 </body>
 </html>

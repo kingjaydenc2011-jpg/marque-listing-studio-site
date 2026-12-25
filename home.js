@@ -35,10 +35,9 @@
     });
   }
 
-  /* 2. Hero: pointer tilt on the sample cards, slow parallax on the wordmark ----- */
+  /* 2. Hero mockups: gentle pointer tilt on the three floating samples (desktop only) */
   var hero = doc.querySelector('.hero');
   var stage = doc.querySelector('.hero-stage');
-  var mark = doc.querySelector('.hero-watermark');
   var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   if (hero && stage && fine && !reduce) {
@@ -53,22 +52,6 @@
       stage.style.setProperty('--mx', '0');
       stage.style.setProperty('--my', '0');
     });
-  }
-
-  var ticking = false;
-  function parallax() {
-    ticking = false;
-    if (mark && !reduce) {
-      var y = Math.min(window.scrollY, window.innerHeight);
-      mark.style.transform = 'translateX(-50%) translate3d(0,' + (y * 0.18).toFixed(1) + 'px,0)';
-    }
-  }
-  if (mark && !reduce) {
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(parallax);
-    }, { passive: true });
   }
 
   /* 3. Sample films: load and play only when the visitor asks -------------------- */
