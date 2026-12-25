@@ -47,7 +47,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.06; let
 p { margin: 0; }
 ::selection { background: var(--champagne); color: var(--midnight); }
 :focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; border-radius: 2px; }
-.hero :focus-visible, .foot :focus-visible, .hd:not(.is-stuck) :focus-visible { outline-color: var(--champagne-light); }
+.hero :focus-visible, .hd:not(.is-stuck) :focus-visible { outline-color: var(--champagne-light); }
 section[id] { scroll-margin-top: 72px; }
 
 .skip-link { position: fixed; left: 12px; top: -70px; z-index: 120; padding: 12px 20px; border-radius: 2px; background: var(--champagne); color: var(--midnight); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: top .18s ease; }
@@ -125,7 +125,7 @@ section[id] { scroll-margin-top: 72px; }
 .hero-media picture, .hero-media img { display: block; width: 100%; height: 100%; }
 .hero-media img { object-fit: cover; object-position: 70% 50%; transform: scale(1.012); animation: heroDriftMobile 20s linear both; will-change: transform; }
 .hero-shade { position: absolute; inset: 0; z-index: 1; background:
-  linear-gradient(180deg, rgba(23, 28, 25, .44) 0%, rgba(23, 28, 25, .66) 30%, rgba(23, 28, 25, .9) 58%, #171C19 100%); }
+  linear-gradient(180deg, rgba(23, 28, 25, .5) 0%, rgba(23, 28, 25, .72) 30%, rgba(23, 28, 25, .92) 58%, #171C19 100%); }
 .hero-in { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px; padding-top: 34px; padding-bottom: 34px; }
 .hero-copy { max-width: 720px; }
 .hero-eyebrow { margin-bottom: 22px; font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-text); animation: fadeUp .7s .05s var(--ease) both; }
@@ -344,15 +344,17 @@ h2 em { font-style: italic; color: var(--bronze); }
 .form-status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── footer ──────────────────────────────────────────────────────────── */
-.foot { background: #33463B; color: rgba(246, 241, 229, .8); padding: 48px 0 56px; font-size: 13.5px; border-top: 1px solid rgba(179, 154, 112, .35); }
+.foot { background: #F6F1E6; color: var(--body); padding: 48px 0 56px; font-size: 13.5px; border-top: 1px solid var(--gold-line); }
 .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 40px; }
-.foot-brand { max-width: 340px; }
-.foot-brand p { margin-top: 14px; font-size: 13px; line-height: 1.6; color: rgba(241, 235, 221, .66); }
-.foot .hd-brand-text { color: var(--ivory); }
-.foot .hd-brand small { color: rgba(241, 235, 221, .6); }
+.foot-brand { max-width: 360px; }
+.foot-brand p { margin-top: 14px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.foot .hd-m { filter: brightness(0) opacity(.86); }
+.foot .hd-brand-text { color: var(--ink); }
+.foot .hd-dot { color: var(--bronze); }
+.foot .hd-brand small { color: rgba(27, 36, 31, .62); }
 .foot-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 24px; max-width: 640px; font-weight: 500; }
-.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(241, 235, 221, .84); text-decoration: none; transition: color .2s ease; }
-.foot-links a:hover { color: var(--champagne-light); }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(27, 36, 31, .82); text-decoration: none; transition: color .2s ease; }
+.foot-links a:hover { color: var(--bronze); }
 
 /* ── larger screens ──────────────────────────────────────────────────── */
 @media (min-width: 561px) {
@@ -365,7 +367,7 @@ h2 em { font-style: italic; color: var(--bronze); }
   .hero { padding-top: 72px; }
   .hero-media img { animation-name: heroDrift; }
   .hero-shade { background:
-    linear-gradient(90deg, rgba(23, 28, 25, .9) 0%, rgba(23, 28, 25, .8) 42%, rgba(23, 28, 25, .44) 70%, rgba(23, 28, 25, .22) 100%),
+    linear-gradient(90deg, rgba(23, 28, 25, .92) 0%, rgba(23, 28, 25, .84) 42%, rgba(23, 28, 25, .5) 70%, rgba(23, 28, 25, .28) 100%),
     linear-gradient(0deg, #171C19 0%, rgba(23, 28, 25, .08) 30%, rgba(23, 28, 25, 0) 52%); }
   .hero-in { padding-top: 44px; padding-bottom: 40px; }
   .hero h1 { font-size: clamp(42px, 5vw, 56px); }

@@ -75,3 +75,12 @@
 - `alderwood-3d/alderwood3d.css` → `?v=3` (+ small banner markup change in `alderwood-3d/index.html`): Manrope, light banner with the M logo lockup, squared buttons, 8px panel/dialog, soft shadows; SAMPLE / DEMO banner kept fixed.
 - Checks (browser, live preview): at 1440, 1280, 1025, 900, 768, 390 and 320 px on index, services, request, walkthrough, alderwood, alderwood-3d and the tour3d demo — no sideways scroll, no console errors, no header item overlap or overflow, header and footer present (Start button shows from 561 px, as on home), mobile menu opens and closes. Screenshots reviewed: `.review/after-*.png`, `.review/sec-*.png`.
 - Not checked: the services/request forms were not submitted again (fields and script unchanged), the tour3d builder page in the browser, Safari/Firefox, physical phones, the live GitHub Pages site.
+
+## 2026-12-25 — Fix the weak spots: light footer, home header on the 3D pages, request submit row
+- Home (`home.css` → `?v=8`): footer is now a light sand band (`#F6F1E6`) with ink brand text, dark M and olive links; hero shade nudged back up a little (mobile .5/.72/.92, desktop .92/.84/.5/.28) so the headline stays strong over the house.
+- `chrome.css` → `?v=2`: same light sand footer for services, request, walkthrough and alderwood.
+- `premium.css` → `?v=2`: the two submit notes on `request.html` now sit in one column with the submit button beside them from 900 px (no more two stray columns).
+- `alderwood-3d/` (`?v=4`): the home header (brand lockup, 5 nav links, champagne Start a listing, phone menu) is now on the 3D app page too; the SAMPLE / DEMO banner sits under it and lost its duplicate brand; panel, room chip and plan offsets follow the header height. `chrome.js?v=2` opens the menu.
+- `tour3d/` (`src/shell.html`, `src/tour.css`, rebuilt): the player now has the same site header (M logo, brand lockup, nav links, champagne Start a listing, phone drawer) above the title/view bar; footer lightened to the sand band. The 3D view stays on the light ivory backdrop.
+- Checks: all 7 pages at 1440, 1280, 1025, 900, 768, 390, 320 px — no sideways scroll, no console errors, no failed resources, no header overlap, Start button from 561 px, footer on every page except `alderwood-3d` (full-screen 3D tool, no footer by design). Menus open on services and the tour3d demo at 390 px. Screenshots reviewed: `.review/v2-*.png`.
+- Not checked: form send, Safari/Firefox, real phones, live site. Not pushed.

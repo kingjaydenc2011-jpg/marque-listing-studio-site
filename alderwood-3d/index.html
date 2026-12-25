@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="../assets/apple-touch-icon.png" rel="apple-touch-icon">
 <link rel="stylesheet" href="vendor/bigbangplanner/engine/styles.css">
-<link rel="stylesheet" href="alderwood3d.css?v=3">
+<link rel="stylesheet" href="alderwood3d.css?v=4">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/build/three.module.js",
@@ -26,9 +26,41 @@
 </script>
 </head>
 <body>
+<!-- Site header: same markup, type and widths as the MARQUE home page -->
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="hd-brand" href="../index.html" aria-label="MARQUE Listing Studio home">
+      <img class="hd-m" src="../assets/marque-m.png" width="320" height="189" alt="">
+      <span class="hd-brand-text">MARQUE<span class="hd-dot">.</span> <small>Listing Studio</small></span>
+    </a>
+    <nav class="hd-nav" aria-label="Main">
+      <a href="../index.html#work">The work</a>
+      <a href="../index.html#packages">Packages</a>
+      <a href="../index.html#how">How it works</a>
+      <a class="hd-nav-extra" href="../alderwood.html" aria-current="page">3D walkthrough (demo)</a>
+      <a class="hd-nav-extra" href="../walkthrough.html">Sample walkthrough (demo)</a>
+    </nav>
+    <a class="btn btn-ghost hd-cta" href="../request.html">Start a listing</a>
+    <button class="hd-toggle" id="hdToggle" type="button" aria-expanded="false" aria-controls="hdDrawer" aria-label="Open menu">
+      <span class="hd-toggle-bar" aria-hidden="true"></span>
+      <span class="hd-toggle-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="hd-drawer" id="hdDrawer" hidden>
+    <nav aria-label="Menu">
+      <a href="../index.html#work">The work</a>
+      <a href="../index.html#packages">Packages</a>
+      <a href="../index.html#how">How it works</a>
+      <a href="../alderwood.html">3D walkthrough (demo)</a>
+      <a href="../walkthrough.html">Sample walkthrough (demo)</a>
+      <a href="../services.html">Services page</a>
+      <a class="btn btn-ghost" href="../request.html">Start a listing</a>
+    </nav>
+  </div>
+</header>
+
 <!-- Persistent SAMPLE / DEMO notice: never hide this -->
 <header id="demoBanner" role="note" aria-label="Sample and demo notice">
-  <a class="b-brand" href="../index.html" aria-label="MARQUE Listing Studio home"><img src="../assets/marque-m.png" width="320" height="189" alt=""><span class="b-brand-text">MARQUE<i>.</i> <small>Listing Studio</small></span></a>
   <span class="b-mark">MARQUE</span>
   <span class="b-tag">SAMPLE / DEMO — 3D WALKTHROUGH · FICTIONAL SAMPLE HOUSE</span>
   <span class="b-text">Illustrative model — not a real property or survey</span>
@@ -135,6 +167,7 @@
   </p>
 </noscript>
 
+<script src="../chrome.js?v=2" defer></script>
 <script type="module" src="app.js?v=4"></script>
 </body>
 </html>
