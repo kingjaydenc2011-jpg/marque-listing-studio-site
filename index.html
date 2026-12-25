@@ -25,9 +25,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" as="image" href="assets/home/hero-cinematic.jpg" media="(min-width: 761px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/home/hero-cinematic-820.jpg" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="preload" as="image" href="assets/home/hero-find.jpg" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/home/hero-find-820.jpg" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="stylesheet" href="home.css?v=3">
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,57 +68,76 @@
 
     <!-- ── ACT I · THE OPENING ─────────────────────────────────────────── -->
     <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-media">
-        <picture>
-          <source media="(max-width: 760px)" srcset="assets/home/hero-cinematic-820.jpg">
-          <img src="assets/home/hero-cinematic.jpg" width="1600" height="900" alt="Dusk view of a contemporary stone-and-glass house with warm lit windows, used as the cover image for the sample listing." fetchpriority="high" decoding="async">
-        </picture>
-      </div>
-      <div class="hero-shade" aria-hidden="true"></div>
-
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">Listing launch set · one listing at a time</p>
-          <h1 id="heroTitle">
-            <span class="hl-line"><span>Your listing photos,</span></span>
-            <span class="hl-line"><span><em>turned into a full launch set.</em></span></span>
-          </h1>
-          <span class="hero-rule" aria-hidden="true"></span>
-          <p class="hero-sub">Send five photos of one listing. Get a print-ready flyer, social graphics and — with Complete — a vertical and a widescreen film, all built from the same photos and details.</p>
-          <div class="hero-cta">
-            <a class="btn btn-gold btn-lg" href="request.html">Start a listing</a>
-            <a class="btn btn-ghost" href="#work">See the work</a>
+      <div class="hero-stage">
+        <div class="hero-sky" aria-hidden="true">
+          <span class="hero-cloud hero-cloud-1"></span>
+          <span class="hero-cloud hero-cloud-2"></span>
+          <span class="hero-cloud hero-cloud-3"></span>
+          <span class="hero-word">FIND</span>
+        </div>
+        <div class="hero-house">
+          <picture>
+            <source media="(max-width: 760px)" srcset="assets/home/hero-find-820.jpg">
+            <img src="assets/home/hero-find.jpg" width="1600" height="900" alt="Golden-hour view of Alderwood House, a fictional sample home, with warm lamps glowing inside. SAMPLE / DEMO concept image, not a real property." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="hero-fog" aria-hidden="true"></div>
+        <span class="hero-tag">SAMPLE / DEMO</span>
+        <div class="hero-copy-wrap">
+          <div class="wrap">
+            <div class="hero-copy">
+              <p class="hero-eyebrow">Listing launch set · one listing at a time</p>
+              <h1 id="heroTitle">
+                <span class="hl-line"><span>Your listing photos,</span></span>
+                <span class="hl-line"><span><em>turned into a full launch set.</em></span></span>
+              </h1>
+              <p class="hero-sub">Send five photos of one listing. Get a print-ready flyer, social graphics and — with Complete — a vertical and a widescreen film, all built from the same photos and details.</p>
+              <div class="hero-cta">
+                <a class="btn btn-gold btn-lg" href="request.html">Start a listing</a>
+                <a class="btn btn-line" href="#work">See the work</a>
+              </div>
+              <ul class="hero-facts">
+                <li>One listing</li>
+                <li>One-time price</li>
+                <li>Graphics from $49</li>
+                <li>Complete $99</li>
+              </ul>
+            </div>
           </div>
-          <ul class="hero-facts">
-            <li>One listing</li>
-            <li>One-time price</li>
-            <li>Graphics from $49</li>
-            <li>Complete $99</li>
-          </ul>
-        </div>
-
-        <div class="hero-stage">
-          <figure class="hero-card card-a">
-            <img src="assets/home/sample-flyer.jpg" width="900" height="1164" alt="Sample print flyer for the fictional 142 Maple Hollow Road listing, marked SAMPLE / DEMO." fetchpriority="high" decoding="async">
-            <figcaption><span>Flyer</span></figcaption>
-          </figure>
-          <figure class="hero-card card-b">
-            <img src="assets/home/sample-square.jpg" width="760" height="760" alt="Sample square social graphic for the fictional listing, marked SAMPLE / DEMO." decoding="async">
-            <figcaption><span>Social</span></figcaption>
-          </figure>
-          <figure class="hero-card card-c">
-            <img src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="Poster frame for the sample vertical listing film, marked SAMPLE / DEMO." decoding="async">
-            <figcaption><span>Film</span></figcaption>
-          </figure>
-          <span class="hero-stage-tag">SAMPLE / DEMO</span>
         </div>
       </div>
+      <p class="hero-cap-wrap"><span class="wrap hero-cap">Sample image: Alderwood House, a fictional sample home, shown as an AI concept image. Not a real property.</span></p>
+    </section>
 
-      <div class="hero-foot">
-        <div class="wrap hero-foot-in">
-          <p class="hero-cap">Sample media from the fictional demo listing, not a real client property.</p>
-          <a class="scroll-cue" href="#work"><span>Scroll</span><span class="scroll-line" aria-hidden="true"></span></a>
+    <!-- ── TRY A SAMPLE ────────────────────────────────────────────────── -->
+    <section class="strip" id="samples" aria-labelledby="stripTitle">
+      <div class="wrap strip-in">
+        <div class="strip-lead">
+          <p class="strip-kicker" id="stripTitle">Try a sample</p>
+          <p class="strip-note">Pick one and open it. Every file is from the fictional demo listing and marked SAMPLE / DEMO.</p>
         </div>
+        <ul class="chips">
+          <li><a class="chip" href="alderwood.html">
+            <img class="chip-thumb" src="assets/home/alderwood-3d.jpg" width="40" height="40" alt="" loading="lazy" decoding="async">
+            <span class="chip-text"><b>3D demo home</b><small>SAMPLE / DEMO</small></span>
+            <span class="chip-go" aria-hidden="true">&#8594;</span>
+          </a></li>
+          <li><a class="chip" href="sample-pack/SAMPLE-DEMO-flyer-142-maple-hollow-road.pdf" target="_blank" rel="noopener">
+            <img class="chip-thumb" src="assets/home/sample-flyer.jpg" width="40" height="40" alt="" loading="lazy" decoding="async">
+            <span class="chip-text"><b>Sample flyer</b><small>SAMPLE / DEMO · PDF</small></span>
+            <span class="chip-go" aria-hidden="true">&#8594;</span>
+          </a></li>
+          <li><a class="chip" href="sample-pack/SAMPLE-DEMO-video-widescreen-1920x1080.mp4" target="_blank" rel="noopener">
+            <img class="chip-thumb" src="assets/home/sample-wide.jpg" width="40" height="40" alt="" loading="lazy" decoding="async">
+            <span class="chip-text"><b>Short film</b><small>SAMPLE / DEMO · 0:20</small></span>
+            <span class="chip-go" aria-hidden="true">&#8594;</span>
+          </a></li>
+          <li><a class="chip" href="services.html#samples">
+            <span class="chip-ico" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" focusable="false"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.2"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.2"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.2"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.2"/></svg></span>
+            <span class="chip-text"><b>All sample files</b><small>8 files · SAMPLE / DEMO</small></span>
+            <span class="chip-go" aria-hidden="true">&#8594;</span>
+          </a></li>
+        </ul>
       </div>
     </section>
 
@@ -428,6 +447,6 @@
   <script src="form-target.js"></script>
   <script src="ba-reveal.js?v=4"></script>
   <script src="polish.js?v=3" defer></script>
-  <script src="home.js?v=2" defer></script>
+  <script src="home.js?v=3" defer></script>
 </body>
 </html>

@@ -35,26 +35,7 @@
     });
   }
 
-  /* 2. Hero mockups: gentle pointer tilt on the three floating samples (desktop only) */
-  var hero = doc.querySelector('.hero');
-  var stage = doc.querySelector('.hero-stage');
-  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
-
-  if (hero && stage && fine && !reduce) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      var y = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      stage.style.setProperty('--mx', x.toFixed(3));
-      stage.style.setProperty('--my', y.toFixed(3));
-    });
-    hero.addEventListener('pointerleave', function () {
-      stage.style.setProperty('--mx', '0');
-      stage.style.setProperty('--my', '0');
-    });
-  }
-
-  /* 3. Sample films: load and play only when the visitor asks -------------------- */
+  /* 2. Sample films: load and play only when the visitor asks -------------------- */
   Array.prototype.forEach.call(doc.querySelectorAll('[data-film]'), function (film) {
     var btn = film.querySelector('[data-play]');
     var video = film.querySelector('.film-video');
