@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "listing": {
+    "title": "142 Maple Hollow Road",
+    "address": "142 Maple Hollow Road, Calhoun, Georgia",
+    "price": "$289,900",
+    "facts": "3 bedrooms · 2 bathrooms · 1,720 sq ft",
+    "badge": "SAMPLE DEMO — NOT A REAL LISTING",
+    "dollhouse": true,
+    "word": "MAPLE",
+    "footnote": "142 Maple Hollow Road is a fictional listing. The photos are stock sample photos of different homes, shown to demonstrate the work. This is not a real property, offer or walkthrough.",
+    "planNote": "Simple demo plan drawn for the sample photos. Not to scale. Bronze marks the doorways."
+  },
+  "plan": {
+    "width": 640,
+    "height": 480,
+    "wallHeight": 64
+  },
+  "rooms": [
+    {
+      "id": "garden",
+      "name": "Front garden & entry",
+      "x": 40,
+      "y": 330,
+      "w": 560,
+      "d": 120,
+      "outdoor": true
+    },
+    {
+      "id": "living",
+      "name": "Living room & kitchen",
+      "x": 120,
+      "y": 170,
+      "w": 360,
+      "d": 160
+    },
+    {
+      "id": "dining",
+      "name": "Dining room & stairs",
+      "x": 120,
+      "y": 30,
+      "w": 210,
+      "d": 140
+    },
+    {
+      "id": "bath",
+      "name": "Primary bath",
+      "x": 340,
+      "y": 30,
+      "w": 140,
+      "d": 140
+    }
+  ],
+  "doors": [
+    {
+      "id": "d1",
+      "a": "garden",
+      "b": "living",
+      "at": 0.35,
+      "width": 36,
+      "label": "Front door"
+    },
+    {
+      "id": "d2",
+      "a": "living",
+      "b": "dining",
+      "at": 0.55,
+      "width": 44,
+      "label": "Open way past the kitchen"
+    },
+    {
+      "id": "d3",
+      "a": "living",
+      "b": "bath",
+      "at": 0.45,
+      "width": 28,
+      "label": "Bath door"
+    }
+  ],
+  "viewpoints": [
+    {
+      "id": "garden-day",
+      "room": "garden",
+      "name": "Front garden & entry",
+      "photo": "samples/walk/garden.jpg",
+      "w": 1200,
+      "h": 1006,
+      "alt": "Daylight front garden and entry of the fictional demo listing, with the front door and a tall living-room window. Stock sample photo.",
+      "note": "Daylight view of the front lawn, the front door and the tall living-room window. Stock sample photo, fictional demo listing.",
+      "x": 150,
+      "y": 400,
+      "facing": 0,
+      "hotspots": [
+        {
+          "id": "h1",
+          "kind": "door",
+          "x": 26.5,
+          "y": 63,
+          "to": "living-open",
+          "label": "Front door — living room & kitchen",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "garden-dusk",
+      "room": "garden",
+      "name": "Evening exterior",
+      "photo": "samples/exterior.jpg",
+      "w": 2000,
+      "h": 1333,
+      "alt": "The demo home at dusk from the front lawn, with the open ground floor lit and the patio visible. Stock sample photo.",
+      "note": "The demo home at dusk, seen from the lawn. The ground floor is open to the patio; the staircase and kitchen show through the glass. Stock sample photo, fictional demo listing.",
+      "x": 480,
+      "y": 400,
+      "facing": 350,
+      "hotspots": [
+        {
+          "id": "h2",
+          "kind": "door",
+          "x": 64.5,
+          "y": 64,
+          "to": "garden-day",
+          "label": "Daylight exterior view",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "living-open",
+      "room": "living",
+      "name": "Living room & kitchen",
+      "photo": "samples/walk/kitchen.jpg",
+      "w": 1200,
+      "h": 816,
+      "alt": "Open-plan living room with a grey sofa and a wood feature wall, and the kitchen at the back. Stock sample photo.",
+      "note": "Open-plan living room with the kitchen at the back. Glass doors on the left open to the covered patio. The dining room is beyond the kitchen, through an opening not shown in this photo. Stock sample photo, fictional demo listing.",
+      "x": 440,
+      "y": 285,
+      "facing": 320,
+      "hotspots": [
+        {
+          "id": "h4",
+          "kind": "note",
+          "x": 17,
+          "y": 44,
+          "to": "",
+          "label": "Glass doors to the patio",
+          "text": "The sliding glass doors open onto the covered patio. The patio is not part of this demo."
+        }
+      ]
+    },
+    {
+      "id": "living-seating",
+      "room": "living",
+      "name": "Living room seating",
+      "photo": "samples/walk/living.jpg",
+      "w": 1200,
+      "h": 900,
+      "alt": "Seating area with a gallery wall, a brown leather sofa, two white chairs and a tall window. Stock sample photo.",
+      "note": "Seating area with a gallery wall and a tall window. A second stop in the same open-plan room. Stock sample photo, fictional demo listing.",
+      "x": 170,
+      "y": 220,
+      "facing": 60,
+      "hotspots": []
+    },
+    {
+      "id": "dining",
+      "room": "dining",
+      "name": "Dining room & stairs",
+      "photo": "samples/walk/dining.jpg",
+      "w": 1200,
+      "h": 800,
+      "alt": "Dining table beside an open staircase, with the kitchen beyond and glass doors to the living area on the right. Stock sample photo.",
+      "note": "Dining table beside the open staircase, with the kitchen beyond and glass doors to the living area on the right. Stock sample photo, fictional demo listing.",
+      "x": 300,
+      "y": 128,
+      "facing": 180,
+      "hotspots": [
+        {
+          "id": "h5",
+          "kind": "door",
+          "x": 55,
+          "y": 42,
+          "to": "living-open",
+          "label": "Through to the kitchen",
+          "text": ""
+        },
+        {
+          "id": "h6",
+          "kind": "door",
+          "x": 82,
+          "y": 50,
+          "to": "living-open",
+          "label": "Glass doors — living room",
+          "text": ""
+        },
+        {
+          "id": "h7",
+          "kind": "note",
+          "x": 30,
+          "y": 55,
+          "to": "",
+          "label": "Stairs to the upper floor",
+          "text": "The open staircase leads to the upper floor. The upper floor is not shown in this demo."
+        }
+      ]
+    },
+    {
+      "id": "bath",
+      "room": "bath",
+      "name": "Primary bath",
+      "photo": "samples/walk/bath.jpg",
+      "w": 1000,
+      "h": 1500,
+      "alt": "Primary bath with a freestanding tub, a glass shower enclosure and a dark vanity. Stock sample photo.",
+      "note": "Primary bath with a freestanding tub, a glass shower enclosure and a dark vanity. Stock sample photo, fictional demo listing.",
+      "x": 362,
+      "y": 140,
+      "facing": 190,
+      "hotspots": [
+        {
+          "id": "h8",
+          "kind": "door",
+          "x": 52,
+          "y": 55,
+          "to": "living-open",
+          "label": "Door to living room & kitchen",
+          "text": ""
+        },
+        {
+          "id": "h9",
+          "kind": "note",
+          "x": 18,
+          "y": 70,
+          "to": "",
+          "label": "Tub & glass shower",
+          "text": "Freestanding tub beside the glass shower enclosure. Stock sample photo, fictional demo listing."
+        }
+      ]
+    }
+  ]
+}

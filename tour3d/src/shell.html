@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF8F2">
+  <title>__TITLE__</title>
+  <meta name="description" content="__DESC__">
+  <style>/*__TOUR_CSS__*/</style>
+</head>
+<body class="t-page">
+  <a class="t-skip" href="#tMain">Skip to content</a>
+  <header class="t-top">
+    <div class="t-top-in">
+      <span class="t-brand" aria-label="MARQUE Listing Studio">MARQUE<span>.</span> <small>Listing Studio</small></span>
+      <div class="t-head-mid">
+        <p class="t-head-title" data-title></p>
+        <p class="t-head-sub" data-sub></p>
+      </div>
+      <div class="t-modes" role="group" aria-label="View mode">
+        <button type="button" class="t-mode is-on" data-mode="photos" aria-pressed="true">Photo tour</button>
+        <button type="button" class="t-mode" data-mode="3d" aria-pressed="false">3D house</button>
+      </div>
+    </div>
+  </header>
+  <main class="t-wrap" id="tMain">
+    <div class="t-layout">
+      <section class="t-viewer" aria-label="Walkthrough">
+        <div class="t-stage" data-stage>
+          <div class="t-photo-wrap" data-photo-wrap>
+            <div class="t-view" data-view>
+              <div class="t-frame" data-frame>
+                <img class="t-img" data-img alt="" draggable="false" decoding="async">
+                <div class="t-pins" data-pins></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-3dback" data-back3d hidden aria-hidden="true">
+            <span class="t-3dword" data-word3d></span>
+            <span class="t-cloud t-cloud-1"></span>
+            <span class="t-cloud t-cloud-2"></span>
+            <span class="t-cloud t-cloud-3"></span>
+          </div>
+          <canvas class="t-canvas" data-canvas hidden></canvas>
+          <div class="t-3dui" data-3dui hidden>
+            <div class="t-3dui-brand">
+              <span class="t-3dui-logo">MARQUE<span>.</span></span>
+              <span class="t-3dui-addr" data-addr3d></span>
+              <span class="t-3dui-tip">Drag to turn &middot; scroll or pinch to zoom &middot; tap a room</span>
+            </div>
+            <div class="t-3dui-views" role="group" aria-label="View angle">
+              <button type="button" data-view="corner" class="is-on" aria-pressed="true">Corner</button>
+              <button type="button" data-view="top" aria-pressed="false">Top</button>
+              <button type="button" data-view="front" aria-pressed="false">Front</button>
+            </div>
+            <div class="t-3dui-pick">
+              <span class="t-3dui-selwrap">
+                <select data-roomsel aria-label="Choose a room">
+                  <option value="">Choose a room</option>
+                </select>
+              </span>
+              <button type="button" class="t-3dui-go" data-stepin>Step inside</button>
+            </div>
+          </div>
+          <span class="t-badge" data-badge hidden></span>
+          <button type="button" class="t-arrow t-prev" data-prev aria-label="Previous stop"><span aria-hidden="true">&#8249;</span></button>
+          <button type="button" class="t-arrow t-next" data-next aria-label="Next stop"><span aria-hidden="true">&#8250;</span></button>
+          <p class="t-hint" data-hint>Drag the photo to look around</p>
+          <p class="t-toast" data-toast role="status" aria-live="polite" hidden></p>
+        </div>
+        <div class="t-bar">
+          <div class="t-bar-meta">
+            <h1 class="t-name" data-name></h1>
+            <p class="t-sub" data-count></p>
+          </div>
+          <div class="t-tools" data-tools role="group" aria-label="Photo controls">
+            <button type="button" class="t-tool" data-zoom="out" aria-label="Zoom out" disabled><span aria-hidden="true">&#8722;</span></button>
+            <button type="button" class="t-tool" data-zoom="in" aria-label="Zoom in"><span aria-hidden="true">+</span></button>
+            <button type="button" class="t-tool t-tool-wide" data-reset>Reset view</button>
+          </div>
+        </div>
+        <div class="t-vps" data-vps role="group" aria-label="Stops in this room" hidden></div>
+        <p class="t-note" data-note></p>
+        <div class="t-rooms" data-rooms role="group" aria-label="Rooms"></div>
+        <p class="t-help" data-help>Drag the photo to look around. Bronze pins with an arrow are doors: click one to step into the next room. Use the room buttons, the side arrows or the left and right arrow keys to move. Zoom with + and &#8722;. Up and down arrows tilt the view when you are zoomed in.</p>
+      </section>
+      <aside class="t-side">
+        <div class="t-card t-plan-card">
+          <h2 class="t-card-title">Where you are</h2>
+          <div class="t-plan" data-plan></div>
+          <p class="t-plan-note" data-plannote></p>
+        </div>
+        <div class="t-card t-info-card" data-info></div>
+        <div class="t-card t-help-card">
+          <h2 class="t-card-title">How to use this tour</h2>
+          <ul>
+            <li><b>Photo tour:</b> drag the photo to look around, and use + and &#8722; to zoom.</li>
+            <li><b>Doors:</b> a bronze pin with an arrow sits on a door or opening in the photo. Click it to step through.</li>
+            <li><b>3D house:</b> see the whole layout as a cutaway model. Drag to turn it, then click a room to step inside.</li>
+            <li><b>Phone or tablet:</b> touch and drag. Pinch to zoom.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="t-foot">
+    <div class="t-foot-in">
+      <p data-foot-badge class="t-foot-badge"></p>
+      <p data-foot-note class="t-foot-note"></p>
+      <p class="t-foot-meta">Walkthrough built with MARQUE Listing Studio. Photos are the photos supplied for this listing.</p>
+    </div>
+  </footer>
+  __NOSCRIPT__
+  <script id="tour-data" type="application/json">__TOUR_DATA__</script>
+  <script>/*__PLAN_JS__*/</script>
+  <script>/*__THREE_JS__*/</script>
+  <script>/*__DOLLHOUSE_JS__*/</script>
+  <script>/*__TOUR_JS__*/</script>
+</body>
+</html>

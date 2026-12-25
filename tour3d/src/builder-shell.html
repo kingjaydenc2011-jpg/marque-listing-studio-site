@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FBF8F2">
+  <title>MARQUE Tour Builder</title>
+  <style>/*__TOUR_CSS__*/</style>
+  <style>/*__BUILDER_CSS__*/</style>
+</head>
+<body class="b-page">
+  <a class="t-skip" href="#bMain">Skip to content</a>
+  <header class="b-top">
+    <div class="b-top-in">
+      <div class="b-brand"><span class="t-brand">MARQUE<span>.</span> <small>Listing Studio</small></span><span class="b-brand-sub">Tour builder</span></div>
+      <div class="b-top-actions">
+        <button type="button" class="b-btn" data-act="load">Load project</button>
+        <button type="button" class="b-btn" data-act="save">Save project</button>
+        <button type="button" class="b-btn" data-act="preview">Preview tour</button>
+        <button type="button" class="b-btn b-btn-primary" data-act="download">Download tour HTML</button>
+      </div>
+    </div>
+    <nav class="b-steps" aria-label="Builder steps">
+      <button type="button" class="b-step is-on" data-step="1"><span>1</span> Listing</button>
+      <button type="button" class="b-step" data-step="2"><span>2</span> Rooms &amp; doors</button>
+      <button type="button" class="b-step" data-step="3"><span>3</span> Viewpoints &amp; door links</button>
+      <button type="button" class="b-step" data-step="4"><span>4</span> Check &amp; export</button>
+    </nav>
+  </header>
+  <main class="b-main" id="bMain">
+    <div class="b-issue" data-issue role="alert" hidden></div>
+    <section class="b-panel" data-panel="1"></section>
+    <section class="b-panel" data-panel="2" hidden></section>
+    <section class="b-panel" data-panel="3" hidden></section>
+    <section class="b-panel" data-panel="4" hidden></section>
+  </main>
+  <footer class="b-foot">
+    <div class="b-foot-in">
+      <p><b>MARQUE Tour Builder</b> — offline, free, no account. Nothing leaves this computer.</p>
+      <p>Your work saves in this browser only. Use <b>Save project</b> to keep a file copy. Photos are resized to 1600 px on the long side and placed inside the tour file.</p>
+    </div>
+  </footer>
+  <input type="file" accept=".json,application/json" data-load-file hidden>
+  <input type="file" accept="image/jpeg,image/png,image/webp" data-photo-file hidden>
+  <script>window.MARQUE_EXPORT = /*__EXPORT_JSON__*/;</script>
+  <script>/*__PLAN_JS__*/</script>
+  <script>/*__BUILDER_JS__*/</script>
+</body>
+</html>
