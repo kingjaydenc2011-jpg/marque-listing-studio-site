@@ -2,6 +2,7 @@
 // The engine (vendor/bigbangplanner) does all scene building, navigation and first-person walking.
 // This file only adds Monograph finishing: palette, labels, the illustrative banner and a guided tour.
 import { start } from './vendor/bigbangplanner/engine/engine.js';
+import * as THREE from 'three';
 import house from './house.js';
 
 const $ = id => document.getElementById(id);
@@ -33,15 +34,39 @@ function decorate() {
   document.title = 'Alderwood House — 3D walkthrough (demo) · MARQUE Listing Studio';
   $('credits').textContent = 'SAMPLE / DEMO — fictional sample house. Layout, dimensions and furniture are invented; not a real property or survey. Engine: Big Bang Planner (MIT) · 3D: three.js (MIT).';
 
-  // ---------- Palette: bone studio backdrop instead of the engine's grey-green default ----------
+  // ---------- Studio sky, ground and light: warm dusk-neutral backdrop, soft pool of light under the house ----------
   if (api?.scene) {
-    api.scene.background.set('#EDE7DB');
-    api.scene.environmentIntensity = 0.5;
-    api.scene.traverse(o => {
+    const scene = api.scene;
+    // Vertical gradient sky drawn on a small canvas (no image file to download)
+    const sky = document.createElement('canvas'); sky.width = 4; sky.height = 256;
+    const sg = sky.getContext('2d'), grad = sg.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#F5F0E6'); grad.addColorStop(0.5, '#EEE8DC'); grad.addColorStop(1, '#DCD1BE');
+    sg.fillStyle = grad; sg.fillRect(0, 0, 4, 256);
+    const skyTex = new THREE.CanvasTexture(sky); skyTex.colorSpace = THREE.SRGBColorSpace;
+    scene.background = skyTex;
+    scene.environmentIntensity = 0.55;
+    api.renderer.toneMappingExposure = 1.04;
+    scene.traverse(o => {
+      if (o.isHemisphereLight) { o.color.set('#FFF8EC'); o.groundColor.set('#A79C89'); o.intensity = 0.82; }
+      if (o.isDirectionalLight) {
+        o.color.set('#FFE8C8'); o.intensity = 2.5;            // warmer sun
+        if (o.shadow) { o.shadow.radius = 3; o.shadow.normalBias = 0.025; }
+      }
       if (o.isMesh && o.geometry?.type === 'PlaneGeometry' && o.geometry.parameters?.width === 400 && o.material?.color) {
-        o.material.color.set('#DED5C3');                      // studio ground
+        // Studio ground: soft radial pool centred under the house instead of one flat colour
+        const cv = document.createElement('canvas'); cv.width = cv.height = 512;
+        const c2 = cv.getContext('2d'), rg = c2.createRadialGradient(256, 256, 8, 256, 256, 256);
+        rg.addColorStop(0, '#E7DFCE'); rg.addColorStop(0.05, '#DFD6C4'); rg.addColorStop(0.16, '#D3C9B5'); rg.addColorStop(0.4, '#C9BDA7'); rg.addColorStop(1, '#C9BDA7');
+        c2.fillStyle = rg; c2.fillRect(0, 0, 512, 512);
+        const gt = new THREE.CanvasTexture(cv); gt.colorSpace = THREE.SRGBColorSpace;
+        o.material.color.set('#FFFFFF'); o.material.map = gt; o.material.needsUpdate = true;
+        o.position.x = 8.125; o.position.z = 5.95;            // centre the pool under the house
       }
     });
+    // Low warm bounce light from the north so shaded rooms keep a little colour instead of going grey
+    const bounce = new THREE.DirectionalLight('#FFE3C0', 0.34);
+    bounce.position.set(3, 9, -22); bounce.target.position.set(8.1, 1.0, 6.0);
+    scene.add(bounce, bounce.target);
   }
 
   // ---------- First-person walk is keyboard-only: make that explicit on touch devices ----------
@@ -54,13 +79,53 @@ function decorate() {
       walkBtn.title = 'Walking inside needs a keyboard — on touch screens use the dollhouse, room cards and the auto tour.';
     }
 
-  // ---------- Cinematic tour: a slow, hands-free sequence of the engine's smooth room flights ----------
+  // ---------- Cinematic tour: a wide establishing arc, then slow room flights, then a gentle pull-back ----------
   const TOUR = ['hall', 'living', 'dining', 'kitchen', 'primary', 'ensuite', 'bed2', 'bath', 'terrace'];
   const byId = Object.fromEntries(api.rooms.map(r => [r.id, r]));
-  const DWELL_MS = 5000, INTRO_MS = 1700;
+  const DWELL_MS = 5000, INTRO_MS = 4800, OUTRO_MS = 3400, SETTLE_MS = 1100;
   const tourBtn = $('tour');
   const tourBar = $('tourBar'), tourStepEl = $('tourStep'), tourNextBtn = $('tourNext');
-  let timer = null, running = false, index = -1;
+  let timer = null, running = false, index = -1, camAnim = null;
+
+  // House centre and span, read from the model, so the wide shots frame it exactly like the dollhouse view.
+  const pts = api.rooms.flatMap(r => r.polygon);
+  const hx = (Math.min(...pts.map(p => p[0])) + Math.max(...pts.map(p => p[0]))) / 2;
+  const hz = (Math.min(...pts.map(p => p[1])) + Math.max(...pts.map(p => p[1]))) / 2;
+  const span = Math.hypot(Math.max(...pts.map(p => p[0])) - Math.min(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1])) - Math.min(...pts.map(p => p[1])));
+  const lookV = () => new THREE.Vector3(hx, 0.9, hz);
+  const fullDistance = () => {
+    const tan = Math.tan(THREE.MathUtils.degToRad(api.camera.fov / 2));
+    return Math.max(span * 0.68 / 2 / tan, span / 2 / (tan * api.camera.aspect)) * 1.12;
+  };
+  const fullPose = () => { const d = fullDistance(); return new THREE.Vector3(hx + d * 0.38, d * 0.72, hz + d * 0.58); };
+  const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // Slow, eased camera move on its own frame loop: no sudden turns, one move at a time.
+  function moveCamera(from, to, lookFrom, lookTo, ms, done) {
+    if (camAnim) camAnim();
+    const t0 = performance.now();
+    let raf = 0;
+    const step = now => {
+      const t = Math.min((now - t0) / ms, 1), k = easeInOut(t);
+      api.camera.position.lerpVectors(from, to, k);
+      api.controls.target.lerpVectors(lookFrom, lookTo, k);
+      if (t < 1) { raf = requestAnimationFrame(step); return; }
+      camAnim = null; if (done) done();
+    };
+    camAnim = () => { cancelAnimationFrame(raf); camAnim = null; };
+    raf = requestAnimationFrame(step);
+  }
+  // Establishing shot: a high arc from the west side across the front of the house, settling on the dollhouse view.
+  function playIntro(done) {
+    const d = fullDistance(), end = fullPose();
+    const from = new THREE.Vector3(hx - d * 0.95, Math.max(7, d * 1.02), hz + d * 1.15);
+    moveCamera(from, end, lookV(), lookV(), INTRO_MS, done);
+  }
+  // Closing shot: a slow lift and pull-back from the dollhouse view.
+  function playOutro(done) {
+    const d = fullDistance(), from = api.camera.position.clone(), look = api.controls.target.clone();
+    const to = new THREE.Vector3(hx + d * 0.33, d * 0.9, hz + d * 0.64);
+    moveCamera(from, to, look, lookV(), OUTRO_MS, done);
+  }
 
   const tourIdle = () => '<span class="tour-icon" aria-hidden="true">\u25B6</span> Take the auto tour';
   const tourStop = () => '<span class="tour-icon" aria-hidden="true">\u25A0</span> Stop tour';
@@ -74,6 +139,7 @@ function decorate() {
   function stopTour(returnToOverview) {
     if (!running) return;
     clearTimeout(timer); timer = null;
+    if (camAnim) camAnim();
     setTourUI(false);
     if (returnToOverview) {
       $('info').hidden = true;                             // the room card belongs to the tour stop, not the overview
@@ -82,11 +148,14 @@ function decorate() {
   }
   function tourStep() {
     if (!running) return;
+    if (camAnim) camAnim();                                // skips a running intro or closing move
     index += 1;
-    if (index >= TOUR.length) {                            // finale: back to the full house
-      tourStepEl.textContent = 'Finale · the whole house';
+    if (index >= TOUR.length) {                            // closing: back to the whole house, then a gentle pull-back
+      tourStepEl.textContent = 'Closing view · the whole house';
       tourNextBtn.hidden = true;
-      timer = setTimeout(() => { if (running) { setTourUI(false); $('info').hidden = true; api.exitSingle(); } }, DWELL_MS);
+      $('info').hidden = true;
+      api.exitSingle();                                    // engine flight back to the dollhouse
+      timer = setTimeout(() => { if (running) playOutro(() => { if (running) setTourUI(false); }); }, SETTLE_MS);
       return;
     }
     const room = byId[TOUR[index]];
@@ -104,9 +173,9 @@ function decorate() {
     $('vFull').click();                                    // start from the dollhouse overview
     index = -1;
     setTourUI(true);
-    tourStepEl.textContent = 'Starting the tour…';
+    tourStepEl.textContent = 'Establishing view · Alderwood House';
     tourNextBtn.hidden = false;
-    timer = setTimeout(tourStep, INTRO_MS);
+    playIntro(() => { if (running) tourStep(); });
   };
   const walkingNow = () => document.body.classList.contains('walking');
   // Any direct interaction with the scene or keyboard cancels the tour so the user stays in control.
@@ -123,7 +192,7 @@ function decorate() {
   // Clicking any view button ends the tour cleanly before that view runs.
   for (const id of ['vFull', 'vTop', 'vWalk', 'vPlan', 'vMeasure']) {
     $(id).addEventListener('click', () => {
-      if (running) { clearTimeout(timer); timer = null; setTourUI(false); }
+      if (running) { clearTimeout(timer); timer = null; if (camAnim) camAnim(); setTourUI(false); }
       if (id === 'vFull' || id === 'vTop') setActive(id);
     });
   }
