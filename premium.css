@@ -193,7 +193,7 @@ body.svc-page .wt-noscript, body.svc-page .wt-side-note { background: #FBF6EC; b
 body.svc-page .wt-plan-card { border-radius: 8px; border-color: rgba(179, 154, 112, .4); }
 body.svc-page .wt-plan-title { font-family: 'Marque Serif', Georgia, serif; font-weight: 400; }
 body.svc-page .wt-room rect { fill: #F6F1E6; stroke: rgba(27, 36, 31, .14); }
-body.svc-page .wt-room.is-current rect { fill: #B39A70; stroke: rgba(107, 86, 54, .6); }
+body.svc-page .wt-room.is-current rect { fill: #C6A15B; stroke: rgba(107, 86, 54, .6); }
 body.svc-page .wt-room.is-current text { fill: #171C19; }
 body.svc-page .wt-card { border-radius: 8px; border-color: rgba(179, 154, 112, .4); padding: 10px; }
 body.svc-page .wt-card-img { border-radius: 4px; }
