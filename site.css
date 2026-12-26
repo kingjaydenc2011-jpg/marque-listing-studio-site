@@ -13,7 +13,7 @@
 
 :root {
   --bone: #F4F0E7; --paper: #FBF8F2; --ink: #161914; --muted: #64675F; --line: rgba(22, 25, 20, .14); --line-strong: rgba(22, 25, 20, .26);
-  --green: #123C2F; --green-dark: #0B2B21; --lime: #C6A15B; --coral: #C27B5B; --rule: #D9D0C0;
+  --green: #123C2F; --green-dark: #0B2B21; --lime: #B39A70; --coral: #C27B5B; --rule: #D9D0C0;
   --sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --ui: 'Space Grotesk', 'Manrope', sans-serif;
