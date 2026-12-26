@@ -1,6 +1,6 @@
 /* MARQUE services and walkthrough pages — light, warm and homey edition. Loaded after site.css. */
 :root {
-  --lux-bronze: #C6A15B; --lux-bronze-hi: #D8B778; --lux-bronze-text: #8A6A2E; --lux-deep: #2A2114;
+  --lux-bronze: #B39A70; --lux-bronze-hi: #D8B778; --lux-bronze-text: #8A6A2E; --lux-deep: #2A2114;
   --lux-ink: #23271F; --lux-soft: #4A4E44; --lux-muted: #6B6E62; --lux-cream: #F5EEE2; --lux-paper: #FFFDF9;
   --lux-line: rgba(35, 39, 31, .10); --lux-line-strong: rgba(35, 39, 31, .20); --lux-line-bronze: rgba(198, 161, 91, .45);
   --lux-shadow: 0 1px 2px rgba(60, 45, 25, .04), 0 18px 40px -26px rgba(60, 45, 25, .22);
@@ -9,7 +9,7 @@
 body.svc-page {
   --bone: #FBF8F2; --paper: #FFFDF9; --ink: #23271F; --muted: #6B6E62;
   --line: rgba(35, 39, 31, .10); --line-strong: rgba(35, 39, 31, .20);
-  --green: #3C5142; --green-dark: #F1E9DA; --lime: #C6A15B; --coral: #8A6A2E; --rule: rgba(198, 161, 91, .45);
+  --green: #3C5142; --green-dark: #F1E9DA; --lime: #B39A70; --coral: #8A6A2E; --rule: rgba(198, 161, 91, .45);
   background: radial-gradient(1100px 520px at 90% -10%, rgba(198, 161, 91, .10), transparent 60%), #FBF8F2;
   color: var(--lux-ink);
 }
