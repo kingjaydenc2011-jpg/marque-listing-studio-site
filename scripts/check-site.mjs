@@ -242,6 +242,7 @@ function walk(dir, out = []) {
 // Known, on-purpose tan colors. These print a NOTE, not a warning. Any other tan color still warns.
 const ALLOWED_TAN = [
   { file: 'walkthrough.css', line: 70, reason: 'floor plan "you are here" room highlight, kept darker amber on purpose' },
+  { file: 'premium.css', line: 196, reason: 'floor plan "you are here" room highlight, kept darker amber on purpose' },
   { file: 'index-v2.css', reason: 'inactive file, no live page loads it' },
   { file: 'tour3d/src/tour.css', reason: 'build source, not loaded by any live page' },
 ];
