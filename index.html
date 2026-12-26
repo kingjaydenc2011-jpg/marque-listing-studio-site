@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MARQUE Listing Studio turns one listing's photos into a full launch set: print-ready flyer, social graphics and, with Complete, a vertical and widescreen film. From $49, one listing, one-time price.">
   <meta name="theme-color" content="#171C19">
+  <meta name="color-scheme" content="light">
   <title>MARQUE — Turn listing photos into a launch set</title>
   <link rel="canonical" href="https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/">
   <meta property="og:type" content="website">
@@ -28,6 +29,15 @@
   <link rel="preload" as="image" href="assets/home/hero-cinematic.jpg" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/home/hero-cinematic-820.jpg" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="home.css?v=9">
+  <style>
+    /* Keep native controls light, balance heading wraps, and drop the header blur for reduced transparency. */
+    :root { color-scheme: light; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    @media (prefers-reduced-transparency: reduce) {
+      .hd.is-stuck { background: #FAF6EF; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    }
+  </style>
   <script type="application/ld+json">
 {
    "@context": "https://schema.org",
