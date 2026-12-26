@@ -239,14 +239,25 @@ function walk(dir, out = []) {
   }
   return out;
 }
+// Known, on-purpose tan colors. These print a NOTE, not a warning. Any other tan color still warns.
+const ALLOWED_TAN = [
+  { file: 'walkthrough.css', line: 70, reason: 'floor plan "you are here" room highlight, kept darker amber on purpose' },
+  { file: 'index-v2.css', reason: 'inactive file, no live page loads it' },
+  { file: 'tour3d/src/tour.css', reason: 'build source, not loaded by any live page' },
+];
+const notes = [];
 for (const file of walk(root)) {
   lines(file).forEach((text, i) => {
     const m = text.match(/#(?:c6a15b|c6ae85)\b/i);
-    if (m) warn(file, i + 1, 'off-brand tan ' + m[0] + ' - use #B39A70 (warning only)');
+    if (!m) return;
+    const allow = ALLOWED_TAN.find((a) => a.file === file && (a.line === undefined || a.line === i + 1));
+    if (allow) notes.push(file + ':' + (i + 1) + ': ' + m[0] + ' allowed - ' + allow.reason);
+    else warn(file, i + 1, 'off-brand tan ' + m[0] + ' - use #B39A70 (warning only)');
   });
 }
 
 /* ---------- Report ---------- */
+for (const n of notes) console.log('NOTE  ' + n);
 for (const w of warnings) console.log('WARN  ' + w);
 for (const e of errors) console.log('FAIL  ' + e);
 console.log('');
