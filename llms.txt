@@ -1,0 +1,27 @@
+# MARQUE Listing Studio
+
+> MARQUE Listing Studio turns one listing's own photos into a full launch set: a print-ready flyer, social graphics, short listing films and a demo 3D walkthrough. Fixed one-time prices per listing: Graphics $49, Complete $99, Standard $149. Based in Calhoun, Georgia, serving real estate agents across the United States.
+
+MARQUE is a listing marketing studio. An agent sends five photos of one listing, the listing details and written permission to use them. MARQUE returns finished files. Every sample on the site is clearly marked SAMPLE / DEMO and uses a fictional home; nothing on the site is a real client listing.
+
+## Pages
+
+- [Home](https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/): what the launch set is, sample files, packages and how to start.
+- [Services](https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/services.html): the full file list for each package and a sample set from a fictional demo listing.
+- [Start a listing](https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/request.html): a five-field request form. MARQUE replies by email.
+- [Sample 3D walkthrough](https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/walkthrough.html): demo of room-to-room 360 viewing for the fictional Alderwood House. A demo, not part of a package.
+- [Alderwood House demo](https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/alderwood.html): the fictional sample home used across the demos.
+
+## Packages (US dollars, one-time, per listing)
+
+- Graphics $49: print-ready flyer PDF (US Letter), square social graphic (1080 x 1080), vertical social graphic (1080 x 1920), downloadable ZIP. 1 business day, 1 revision.
+- Complete $99: everything in Graphics plus a vertical listing film (1080 x 1920), a widescreen listing film (1920 x 1080) and poster frames for both films. 2 business days, 2 revisions.
+- Standard $149: everything in Complete plus priority turnaround (1 business day, subject to capacity) and a property presentation page with QR code. 2 revisions.
+
+MARQUE confirms scope and price in writing before work starts. No payment is collected on the website.
+
+## Contact
+
+- Email: marque.listingstudio@gmail.com
+- Facebook: https://www.facebook.com/profile.php?id=61597896364563
+- Instagram: https://www.instagram.com/marquelistingstudio/

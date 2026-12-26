@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kingjaydenc2011-jpg.github.io/marque-listing-studio-site/sitemap.xml
