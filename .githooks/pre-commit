@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the MARQUE site check before a commit. Errors stop the commit. Warnings do not.
+# Turn on once per computer with:  git config core.hooksPath .githooks
+if ! command -v node >/dev/null 2>&1; then
+  echo "check-site: Node is not found, so the site check was skipped."
+  exit 0
+fi
+node "$(git rev-parse --show-toplevel)/scripts/check-site.mjs"
