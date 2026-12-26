@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/home/hero-cinematic.jpg" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/home/hero-cinematic-820.jpg" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=8">
+  <link rel="stylesheet" href="home.css?v=9">
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -97,21 +97,19 @@
           </ul>
         </div>
 
-        <div class="hero-stage">
-          <figure class="hero-card card-a">
-            <img src="assets/home/sample-flyer.jpg" width="900" height="1164" alt="Sample print flyer for the fictional 142 Maple Hollow Road listing, marked SAMPLE / DEMO." fetchpriority="high" decoding="async">
-            <figcaption><span>Flyer</span></figcaption>
-          </figure>
-          <figure class="hero-card card-b">
-            <img src="assets/home/sample-square.jpg" width="760" height="760" alt="Sample square social graphic for the fictional listing, marked SAMPLE / DEMO." decoding="async">
-            <figcaption><span>Social</span></figcaption>
-          </figure>
-          <figure class="hero-card card-c">
-            <img src="assets/home/sample-vertical.jpg" width="720" height="1280" alt="Poster frame for the sample vertical listing film, marked SAMPLE / DEMO." decoding="async">
-            <figcaption><span>Film</span></figcaption>
-          </figure>
-          <span class="hero-stage-tag">SAMPLE / DEMO</span>
-        </div>
+        <figure class="hero-film" data-hero-film>
+          <div class="hero-film-frame">
+            <video class="hero-film-video" id="heroFilm" autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="alderwood-media/web/SAMPLE-DEMO-listing-film-poster.jpg" aria-label="SAMPLE / DEMO listing film of the fictional Alderwood House, 30 seconds, no sound.">
+              <source src="alderwood-media/web/SAMPLE-DEMO-listing-film-720p.mp4" type="video/mp4">
+              <source src="alderwood-media/web/SAMPLE-DEMO-listing-film-720p.webm" type="video/webm">
+            </video>
+            <img class="hero-film-poster" src="alderwood-media/web/SAMPLE-DEMO-listing-film-poster.jpg" width="1280" height="720" alt="Front porch of the fictional Alderwood House at golden hour, the first frame of the SAMPLE / DEMO listing film." decoding="async" hidden>
+            <button class="hero-film-play" type="button" data-hero-play aria-label="Play the SAMPLE / DEMO listing film" hidden>
+              <span class="play-ico" aria-hidden="true"></span><span data-hero-play-txt>Play film</span>
+            </button>
+          </div>
+          <figcaption><span class="hero-film-tag">SAMPLE / DEMO</span> Listing film · 30 seconds · fictional home · plays without sound</figcaption>
+        </figure>
       </div>
 
       <div class="hero-foot">
@@ -428,6 +426,6 @@
   <script src="form-target.js"></script>
   <script src="ba-reveal.js?v=4"></script>
   <script src="polish.js?v=3" defer></script>
-  <script src="home.js?v=2" defer></script>
+  <script src="home.js?v=3" defer></script>
 </body>
 </html>

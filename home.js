@@ -72,4 +72,61 @@
       btn.focus();
     });
   });
+
+  /* 4. Hero listing film: plays on load, no button ------------------------------
+     With reduced motion (or if the browser blocks autoplay), the poster stays and
+     a small play button starts the film only when the visitor asks. */
+  var hf = doc.querySelector('[data-hero-film]');
+  if (hf) {
+    var hv = hf.querySelector('.hero-film-video');
+    var hp = hf.querySelector('.hero-film-poster');
+    var hb = hf.querySelector('[data-hero-play]');
+    var ht = hf.querySelector('[data-hero-play-txt]');
+    var manual = false;
+
+    var showPoster = function (on) {
+      if (hp) hp.hidden = !on;
+      if (hv) hv.hidden = on;
+      hf.classList.toggle('is-poster', on);
+    };
+    var syncBtn = function () {
+      if (!hb || !hv) return;
+      var playing = !hv.paused && !hv.ended;
+      if (ht) ht.textContent = playing ? 'Pause film' : 'Play film';
+      hb.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the SAMPLE / DEMO listing film');
+      hf.classList.toggle('is-playing', playing);
+      hb.hidden = !manual;
+    };
+    var fallBackToPoster = function () {
+      if (!hv) return;
+      manual = true;
+      hv.removeAttribute('autoplay');
+      hv.pause();
+      showPoster(true);
+      syncBtn();
+    };
+
+    if (hv && hb) {
+      hb.addEventListener('click', function () {
+        if (hv.paused || hv.ended) {
+          if (hp) hp.hidden = true;
+          hv.hidden = false;
+          hv.setAttribute('preload', 'auto');
+          var p = hv.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          hv.pause();
+        }
+      });
+      hv.addEventListener('play', syncBtn);
+      hv.addEventListener('pause', syncBtn);
+      if (reduce) {
+        hv.setAttribute('preload', 'none');
+        fallBackToPoster();
+      } else {
+        var hp2 = hv.play();
+        if (hp2 && hp2.catch) hp2.catch(function () { fallBackToPoster(); });
+      }
+    }
+  }
 })();
