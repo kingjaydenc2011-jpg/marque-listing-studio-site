@@ -1,6 +1,7 @@
 (function () {
   var TO = "marque.listingstudio@gmail.com";
-  var ENDPOINT = "https://formsubmit.co/ajax/marque.listingstudio@gmail.com";
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "5c67c34d-5719-472d-9fd1-0cb5cf8c5428";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var TIMEOUT_MS = 15000;
 
@@ -159,12 +160,13 @@
       setBusy(btn, true);
 
       send({
-        _subject: out.subject,
-        _template: "table",
-        _captcha: "false",
+        access_key: ACCESS_KEY,
+        subject: out.subject,
+        from_name: "MARQUE website request",
         name: body.name || body.customerName || "",
         email: body.email || body.contact || "",
-        message: out.body
+        message: out.body,
+        botcheck: false
       }).then(function () {
         setBusy(btn, false);
         show(status, true, "Request sent. MARQUE will reply by email.");
